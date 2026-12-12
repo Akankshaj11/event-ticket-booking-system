@@ -52,6 +52,7 @@ const envFile =
 // Load environment variables
 dotenv.config({
   path: envFile,
+  quiet: true,
 });
 
 const envSchema = z.object({
