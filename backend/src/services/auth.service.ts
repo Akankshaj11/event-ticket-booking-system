@@ -1,29 +1,32 @@
 import User from "../models/User";
 
-import { RegisterInput } from "../validators/auth.validator";
+import type {
+  RegisterInput,
+  LoginInput,
+} from "../validators/auth.validator";
 
-import { hashPassword } from "../utils/password";
+import {
+  hashPassword,
+  comparePassword,
+} from "../utils/password";
 
 import { AppError } from "../utils/AppError";
+import { generateToken } from "../utils/jwt";
 
+// Registration
 export const registerUser = async (
   input: RegisterInput
 ) => {
-
-  // Step 1: Extract registration data
   const { name, email, password } = input;
 
-  // Step 2: Check if user already exists
   const existingUser = await User.findOne({ email });
 
   if (existingUser) {
     throw new AppError(409, "Email already registered");
   }
 
-  // Step 3: Hash the password
   const passwordHash = await hashPassword(password);
 
-  // Step 4: Create the user in MongoDB
   const user = await User.create({
     name,
     email,
@@ -31,11 +34,54 @@ export const registerUser = async (
     role: "USER",
   });
 
-  // Step 5: Return safe user information
   return {
     id: user._id.toString(),
     name: user.name,
     email: user.email,
     role: user.role,
+  };
+};
+
+// Login
+export const loginUser = async (
+  input: LoginInput
+) => {
+  const { email, password } = input;
+
+  const user = await User.findOne({ email })
+    .select("+passwordHash");
+
+  if (!user) {
+    throw new AppError(
+      401,
+      "Invalid email or password"
+    );
+  }
+
+  const isPasswordValid = await comparePassword(
+    password,
+    user.passwordHash
+  );
+
+  if (!isPasswordValid) {
+    throw new AppError(
+      401,
+      "Invalid email or password"
+    );
+  }
+
+  const token = generateToken(
+    user._id.toString(),
+    user.role
+  );
+
+  return {
+    token,
+    user: {
+      id: user._id.toString(),
+      name: user.name,
+      email: user.email,
+      role: user.role,
+    },
   };
 };
