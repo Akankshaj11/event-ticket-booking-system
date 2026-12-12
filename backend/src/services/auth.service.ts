@@ -85,3 +85,22 @@ export const loginUser = async (
     },
   };
 };
+
+
+
+export const getCurrentUser = async (
+  userId: string
+) => {
+  const user = await User.findById(userId);
+
+  if (!user) {
+    throw new AppError(401, "User no longer exists");
+  }
+
+  return {
+    id: user._id.toString(),
+    name: user.name,
+    email: user.email,
+    role: user.role,
+  };
+};
