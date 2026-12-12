@@ -1,20 +1,23 @@
-import "./config/env";
 import app from "./app";
+import { env } from "./config/env";
 import { connectDatabase } from "./config/database";
+import User from "./models/User";
 
-const PORT = process.env.PORT || 5000;
-
-async function startServer() {
+const startServer = async (): Promise<void> => {
   try {
     await connectDatabase();
 
-    app.listen(PORT, () => {
-      console.log(`Server running at: http://localhost:${PORT}`);
+    await User.init();
+
+    app.listen(env.PORT, () => {
+      console.log(`Server running on port ${env.PORT}`);
+      console.log(`Environment: ${env.NODE_ENV}`);
     });
+
   } catch (error) {
     console.error("Server startup failed:", error);
     process.exit(1);
   }
-}
+};
 
 startServer();

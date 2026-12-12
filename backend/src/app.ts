@@ -2,19 +2,22 @@ import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 
+import { env } from "./config/env";
+
+import authRoutes from "./routes/auth.routes";
+
+import { errorHandler } from "./middleware/error.middleware";
+
 const app = express();
 
-// Security middleware
 app.use(helmet());
 
-// CORS configuration
 app.use(
   cors({
-    origin: process.env.FRONTEND_URL || "http://localhost:5173",
+    origin: env.FRONTEND_URL,
   })
 );
 
-// Parse JSON requests
 app.use(express.json());
 
 // Root route
@@ -25,12 +28,18 @@ app.get("/", (req, res) => {
   });
 });
 
-// Health check route
+// Health check
 app.get("/api/health", (req, res) => {
   res.status(200).json({
     success: true,
     status: "healthy",
   });
 });
+
+// Authentication routes
+app.use("/api/auth", authRoutes);
+
+// Global error handler
+app.use(errorHandler);
 
 export default app;

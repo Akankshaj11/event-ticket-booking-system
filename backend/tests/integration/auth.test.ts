@@ -1,3 +1,4 @@
+import { describe, test, expect } from "@jest/globals";
 
 describe("Authentication Integration Tests", () => {
   test("should load authentication test suite", () => {

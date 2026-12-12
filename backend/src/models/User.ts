@@ -1,13 +1,10 @@
+import mongoose, { Schema } from "mongoose";
 
-import mongoose, { Schema, Document } from "mongoose";
-
-export interface IUser extends Document {
+interface IUser {
   name: string;
   email: string;
   passwordHash: string;
   role: "USER" | "ADMIN";
-  createdAt: Date;
-  updatedAt: Date;
 }
 
 const userSchema = new Schema<IUser>(
@@ -17,6 +14,7 @@ const userSchema = new Schema<IUser>(
       required: true,
       trim: true,
     },
+
     email: {
       type: String,
       required: true,
@@ -24,10 +22,13 @@ const userSchema = new Schema<IUser>(
       lowercase: true,
       trim: true,
     },
+
     passwordHash: {
       type: String,
       required: true,
+      select: false,
     },
+
     role: {
       type: String,
       enum: ["USER", "ADMIN"],
