@@ -47,3 +47,20 @@ export const createEvent = async (
   // Return formatted event
   return formatEvent(event);
 };
+
+
+
+export const getUpcomingEvents = async () => {
+  const currentDate = new Date();
+
+  const events = await Event.find({
+    eventDate: {
+      $gt: currentDate,
+    },
+  }).sort({
+    eventDate: 1,
+    _id: 1,
+  });
+
+  return events.map(formatEvent);
+};

@@ -2,6 +2,7 @@ import { Router } from "express";
 
 import {
   createEvent,
+  getUpcomingEvents,
 } from "../controllers/event.controller";
 
 import {
@@ -29,6 +30,13 @@ router.post(
   authorize("ADMIN"),
   validate(createEventSchema),
   createEvent
+);
+
+// View upcoming events - Authenticated users
+router.get(
+  "/",
+  authenticate,
+  getUpcomingEvents
 );
 
 export default router;
