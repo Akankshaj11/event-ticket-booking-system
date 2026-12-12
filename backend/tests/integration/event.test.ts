@@ -2,6 +2,7 @@ import request from "supertest";
 
 import app from "../../src/app";
 import User from "../../src/models/User";
+import Event from "../../src/models/Event";
 
 import {
   connectTestDatabase,
@@ -39,6 +40,7 @@ describe("POST /api/events", () => {
   beforeAll(async () => {
     await connectTestDatabase();
     await User.init();
+    await Event.init();
   });
 
   beforeEach(async () => {

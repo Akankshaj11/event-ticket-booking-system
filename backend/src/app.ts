@@ -5,8 +5,11 @@ import helmet from "helmet";
 import { env } from "./config/env";
 
 import authRoutes from "./routes/auth.routes";
+import eventRoutes from "./routes/event.routes";
 
-import { errorHandler } from "./middleware/error.middleware";
+import {
+  errorHandler,
+} from "./middleware/error.middleware";
 
 const app = express();
 
@@ -20,17 +23,17 @@ app.use(
 
 app.use(express.json());
 
-// Root route
+// Root endpoint
 app.get("/", (req, res) => {
-  res.status(200).json({
+  res.json({
     success: true,
     message: "Event Ticket Booking System API is running",
   });
 });
 
-// Health check
+// Health endpoint
 app.get("/api/health", (req, res) => {
-  res.status(200).json({
+  res.json({
     success: true,
     status: "healthy",
   });
@@ -38,6 +41,9 @@ app.get("/api/health", (req, res) => {
 
 // Authentication routes
 app.use("/api/auth", authRoutes);
+
+// Event routes
+app.use("/api/events", eventRoutes);
 
 // Global error handler
 app.use(errorHandler);

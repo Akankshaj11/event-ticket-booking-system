@@ -1,7 +1,6 @@
+import mongoose, { Schema } from "mongoose";
 
-import mongoose, { Schema, Document } from "mongoose";
-
-export interface IEvent extends Document {
+export interface IEvent {
   eventCode: string;
   name: string;
   venue: string;
@@ -9,10 +8,8 @@ export interface IEvent extends Document {
   eventDate: Date;
   ticketPrice: number;
   seatsAvailable: number;
-  description?: string;
-  imageUrl?: string;
-  createdAt: Date;
-  updatedAt: Date;
+  createdAt?: Date;
+  updatedAt?: Date;
 }
 
 const eventSchema = new Schema<IEvent>(
@@ -22,57 +19,65 @@ const eventSchema = new Schema<IEvent>(
       required: true,
       unique: true,
       trim: true,
+      uppercase: true,
+      maxlength: 50,
     },
+
     name: {
       type: String,
       required: true,
       trim: true,
+      maxlength: 150,
     },
+
     venue: {
       type: String,
       required: true,
       trim: true,
+      maxlength: 200,
     },
+
     category: {
       type: String,
       required: true,
       trim: true,
+      maxlength: 100,
     },
+
     eventDate: {
       type: Date,
       required: true,
-      validate: {
-        validator: (value: Date) => !isNaN(value.getTime()),
-        message: "Please provide a valid event date.",
-      },
     },
+
     ticketPrice: {
       type: Number,
       required: true,
-      min: [0, "Ticket price cannot be negative."],
+      min: 0,
+      validate: {
+        validator: Number.isSafeInteger,
+        message: "Ticket price must be stored as integer paise",
+      },
     },
+
     seatsAvailable: {
       type: Number,
       required: true,
-      min: [0, "Available seats cannot be negative."],
+      min: 0,
       validate: {
-        validator: Number.isInteger,
-        message: "Available seats must be an integer.",
+        validator: Number.isSafeInteger,
+        message: "Available seats must be a whole number",
       },
-    },
-    description: {
-      type: String,
-      trim: true,
-    },
-    imageUrl: {
-      type: String,
-      trim: true,
     },
   },
   {
     timestamps: true,
   }
 );
+
+// Indexes for upcoming event queries and filtering
+eventSchema.index({ eventDate: 1 });
+eventSchema.index({ category: 1 });
+eventSchema.index({ ticketPrice: 1 });
 
 const Event = mongoose.model<IEvent>("Event", eventSchema);
 
