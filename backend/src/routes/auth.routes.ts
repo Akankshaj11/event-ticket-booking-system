@@ -1,9 +1,7 @@
 import { Router } from "express";
 
 import { register } from "../controllers/auth.controller";
-
 import { validate } from "../middleware/validate.middleware";
-
 import { registerSchema } from "../validators/auth.validator";
 
 const router = Router();
