@@ -38,10 +38,21 @@ describe("POST /api/events", () => {
   });
 
   beforeAll(async () => {
-    await connectTestDatabase();
-    await User.init();
-    await Event.init();
-  });
+  console.log("STEP 1: Connecting to test database...");
+
+  await connectTestDatabase();
+
+  console.log("STEP 2: Database connected");
+
+  await User.init();
+
+  console.log("STEP 3: User indexes initialized");
+
+  await Event.init();
+
+  console.log("STEP 4: Event indexes initialized");
+
+}, 60000);
 
   beforeEach(async () => {
     await clearTestDatabase();
@@ -90,8 +101,12 @@ describe("POST /api/events", () => {
   });
 
   afterAll(async () => {
-    await disconnectTestDatabase();
-  });
+  console.log("Disconnecting test database...");
+
+  await disconnectTestDatabase();
+
+  console.log("Test database disconnected");
+}, 30000);
 
   // Test 1: Successful event creation
   it("should allow an admin to create an event", async () => {
@@ -271,4 +286,117 @@ describe("POST /api/events", () => {
 
     expect(secondResponse.status).toBe(409);
   });
+
+  it("should persist the created event in MongoDB", async () => {
+  const response = await request(app)
+    .post("/api/events")
+    .set("Authorization", `Bearer ${adminToken}`)
+    .send(createEventData());
+
+  expect(response.status).toBe(201);
+
+  const event = await Event.findOne({
+    eventCode: "EVT001",
+  });
+
+  expect(event).not.toBeNull();
+  expect(event?.name).toBe("Tech Conference 2027");
+  expect(event?.seatsAvailable).toBe(100);
+});
+
+it("should store ticket price in paise", async () => {
+  const response = await request(app)
+    .post("/api/events")
+    .set("Authorization", `Bearer ${adminToken}`)
+    .send({
+      ...createEventData(),
+      ticketPrice: 499.99,
+    });
+
+  expect(response.status).toBe(201);
+  expect(response.body.data.ticketPrice).toBe(499.99);
+
+  const event = await Event.findOne({
+    eventCode: "EVT001",
+  });
+
+  expect(event?.ticketPrice).toBe(49999);
+});
+
+it("should not create an event when a normal user sends a request", async () => {
+  const response = await request(app)
+    .post("/api/events")
+    .set("Authorization", `Bearer ${userToken}`)
+    .send(createEventData());
+
+  expect(response.status).toBe(403);
+
+  const count = await Event.countDocuments();
+
+  expect(count).toBe(0);
+});
+
+it("should not create an event when validation fails", async () => {
+  const response = await request(app)
+    .post("/api/events")
+    .set("Authorization", `Bearer ${adminToken}`)
+    .send({
+      ...createEventData(),
+      ticketPrice: -100,
+    });
+
+  expect(response.status).toBe(400);
+
+  const count = await Event.countDocuments();
+
+  expect(count).toBe(0);
+});
+
+it("should maintain only one event for a unique event code", async () => {
+  const firstResponse = await request(app)
+    .post("/api/events")
+    .set("Authorization", `Bearer ${adminToken}`)
+    .send(createEventData());
+
+  expect(firstResponse.status).toBe(201);
+
+  const secondResponse = await request(app)
+    .post("/api/events")
+    .set("Authorization", `Bearer ${adminToken}`)
+    .send(createEventData());
+
+  expect(secondResponse.status).toBe(409);
+
+  const count = await Event.countDocuments({
+    eventCode: "EVT001",
+  });
+
+  expect(count).toBe(1);
+});
+
+it("should prevent concurrent creation of duplicate event codes", async () => {
+  const responses = await Promise.all([
+    request(app)
+      .post("/api/events")
+      .set("Authorization", `Bearer ${adminToken}`)
+      .send(createEventData()),
+
+    request(app)
+      .post("/api/events")
+      .set("Authorization", `Bearer ${adminToken}`)
+      .send(createEventData()),
+  ]);
+
+  const statuses = responses
+    .map((response) => response.status)
+    .sort((a, b) => a - b);
+
+  expect(statuses).toEqual([201, 409]);
+
+  const count = await Event.countDocuments({
+    eventCode: "EVT001",
+  });
+
+  expect(count).toBe(1);
+});
 });
