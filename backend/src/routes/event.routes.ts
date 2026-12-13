@@ -4,6 +4,7 @@ import {
   createEvent,
   getUpcomingEvents,
   updateEvent,
+  deleteEvent,
 } from "../controllers/event.controller";
 
 import {
@@ -48,6 +49,14 @@ router.put(
   authorize("ADMIN"),
   validate(updateEventSchema),
   updateEvent
+);
+
+// Delete event - Admin only
+router.delete(
+  "/:id",
+  authenticate,
+  authorize("ADMIN"),
+  deleteEvent
 );
 
 export default router;

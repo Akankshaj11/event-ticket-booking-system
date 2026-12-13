@@ -166,3 +166,37 @@ export const updateEvent = async (
   // Step 6: Return formatted event
   return formatEvent(updatedEvent);
 };
+
+
+
+export const deleteEvent = async (
+  eventId: string
+) => {
+  // Step 1: Validate event ID
+  if (!mongoose.isObjectIdOrHexString(eventId)) {
+    throw new AppError(
+      400,
+      "Invalid event ID"
+    );
+  }
+
+  // Step 2: Find and delete event
+  const deletedEvent = await Event.findByIdAndDelete(
+    eventId
+  );
+
+  // Step 3: Check whether event existed
+  if (!deletedEvent) {
+    throw new AppError(
+      404,
+      "Event not found"
+    );
+  }
+
+  // Step 4: Return deleted event information
+  return {
+    id: deletedEvent._id.toString(),
+    eventCode: deletedEvent.eventCode,
+    name: deletedEvent.name,
+  };
+};
