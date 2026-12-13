@@ -7,7 +7,10 @@ import type {
 import {
   createEvent as createEventService,
   getUpcomingEvents as getUpcomingEventsService,
+  updateEvent as updateEventService,
 } from "../services/event.service";
+
+import { AppError } from "../utils/AppError";
 
 // Create event
 export const createEvent = async (
@@ -42,6 +45,39 @@ export const getUpcomingEvents = async (
       success: true,
       message: "Upcoming events retrieved successfully",
       data: events,
+    });
+
+  } catch (error) {
+    next(error);
+  }
+};
+
+
+
+export const updateEvent = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    const eventId = req.params.id;
+
+    if (typeof eventId !== "string") {
+      throw new AppError(
+        400,
+        "Invalid event ID"
+      );
+    }
+
+    const event = await updateEventService(
+      eventId,
+      req.body
+    );
+
+    res.status(200).json({
+      success: true,
+      message: "Event updated successfully",
+      data: event,
     });
 
   } catch (error) {

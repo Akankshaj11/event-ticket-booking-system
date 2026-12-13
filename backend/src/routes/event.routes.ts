@@ -3,6 +3,7 @@ import { Router } from "express";
 import {
   createEvent,
   getUpcomingEvents,
+  updateEvent,
 } from "../controllers/event.controller";
 
 import {
@@ -19,6 +20,7 @@ import {
 
 import {
   createEventSchema,
+  updateEventSchema,
 } from "../validators/event.validator";
 
 const router = Router();
@@ -37,6 +39,15 @@ router.get(
   "/",
   authenticate,
   getUpcomingEvents
+);
+
+// Update event - Admin only
+router.put(
+  "/:id",
+  authenticate,
+  authorize("ADMIN"),
+  validate(updateEventSchema),
+  updateEvent
 );
 
 export default router;
