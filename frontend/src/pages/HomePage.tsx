@@ -124,11 +124,6 @@ function BookTicketsModal({ event, onClose, onSuccess }: BookingModalProps) {
   const [bookingError, setBookingError] = useState<string | null>(null);
 
   useEffect(() => {
-    setTickets(1);
-    setBookingError(null);
-  }, [event]);
-
-  useEffect(() => {
     if (!event) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -695,6 +690,7 @@ export default function HomePage() {
       </div>
 
       <BookTicketsModal
+        key={selectedEvent?.id ?? "closed"}
         event={selectedEvent}
         onClose={() => setSelectedEvent(null)}
         onSuccess={updateEventSeats}
