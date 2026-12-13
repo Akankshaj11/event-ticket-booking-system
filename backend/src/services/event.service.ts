@@ -5,6 +5,7 @@ import type {
   CreateEventInput,
   UpdateEventInput,
   SearchEventInput,
+  AddSeatsInput,
 } from "../validators/event.validator";
 
 import { AppError } from "../utils/AppError";
@@ -370,4 +371,81 @@ export const searchEvents = async (
 
   // Step 10: Format response
   return events.map(formatEvent);
+};
+
+
+
+
+
+export const addSeats = async (
+  eventId: string,
+  input: AddSeatsInput
+) => {
+  // Step 1: Validate event ID
+  if (!mongoose.isObjectIdOrHexString(eventId)) {
+    throw new AppError(
+      400,
+      "Invalid event ID"
+    );
+  }
+
+  const { seats } = input;
+
+  // Step 2: Validate seat quantity
+  if (
+    !Number.isSafeInteger(seats) ||
+    seats < 1
+  ) {
+    throw new AppError(
+      400,
+      "Seat quantity must be a positive whole number"
+    );
+  }
+
+  // Step 3: Calculate maximum allowed current seats
+  const maximumCurrentSeats =
+    Number.MAX_SAFE_INTEGER - seats;
+
+  // Step 4: Atomically increase available seats
+  const updatedEvent =
+    await Event.findOneAndUpdate(
+      {
+        _id: eventId,
+
+        seatsAvailable: {
+          $lte: maximumCurrentSeats,
+        },
+      },
+      {
+        $inc: {
+          seatsAvailable: seats,
+        },
+      },
+      {
+        returnDocument: "after",
+        runValidators: true,
+      }
+    );
+
+  // Step 5: Handle unsuccessful update
+  if (!updatedEvent) {
+    const eventExists = await Event.exists({
+      _id: eventId,
+    });
+
+    if (!eventExists) {
+      throw new AppError(
+        404,
+        "Event not found"
+      );
+    }
+
+    throw new AppError(
+      409,
+      "Adding seats would exceed the supported seat limit"
+    );
+  }
+
+  // Step 6: Return formatted event
+  return formatEvent(updatedEvent);
 };

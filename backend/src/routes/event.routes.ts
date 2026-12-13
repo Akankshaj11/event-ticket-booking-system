@@ -6,6 +6,7 @@ import {
   updateEvent,
   deleteEvent,
   searchEvents,
+  addSeats,
 } from "../controllers/event.controller";
 
 import {
@@ -25,6 +26,7 @@ import {
   createEventSchema,
   updateEventSchema,
   searchEventSchema,
+  addSeatsSchema,
 } from "../validators/event.validator";
 
 import {
@@ -84,6 +86,15 @@ router.post(
   authenticate,
   validate(bookTicketsSchema),
   bookTickets
+);
+
+
+router.post(
+  "/:id/add-seats",
+  authenticate,
+  authorize("ADMIN"),
+  validate(addSeatsSchema),
+  addSeats
 );
 
 export default router;

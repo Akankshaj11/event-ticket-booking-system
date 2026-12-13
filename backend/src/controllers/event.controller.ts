@@ -10,6 +10,7 @@ import {
   updateEvent as updateEventService,
   deleteEvent as deleteEventService,
   searchEvents as searchEventsService,
+  addSeats as addSeatsService,
 } from "../services/event.service";
 
 import { AppError } from "../utils/AppError";
@@ -142,6 +143,46 @@ export const searchEvents = async (
       success: true,
       message: "Events retrieved successfully",
       data: events,
+    });
+
+  } catch (error) {
+    next(error);
+  }
+};
+
+
+
+
+
+
+export const addSeats = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    // Step 1: Extract event ID
+    const eventId = req.params.id;
+
+    // Step 2: Validate event ID type
+    if (typeof eventId !== "string") {
+      throw new AppError(
+        400,
+        "Invalid event ID"
+      );
+    }
+
+    // Step 3: Execute service
+    const event = await addSeatsService(
+      eventId,
+      req.body
+    );
+
+    // Step 4: Return successful response
+    res.status(200).json({
+      success: true,
+      message: "Seats added successfully",
+      data: event,
     });
 
   } catch (error) {

@@ -209,3 +209,23 @@ export const searchEventSchema = z.object({
 export type SearchEventInput = z.infer<
   typeof searchEventSchema
 >;
+
+
+
+
+export const addSeatsSchema = z
+  .object({
+    seats: z
+      .number()
+      .int("Seat quantity must be a whole number")
+      .min(1, "At least one seat must be added")
+      .max(
+        Number.MAX_SAFE_INTEGER,
+        "Seat quantity exceeds the supported limit"
+      ),
+  })
+  .strict();
+
+export type AddSeatsInput = z.infer<
+  typeof addSeatsSchema
+>;
