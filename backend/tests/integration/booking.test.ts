@@ -542,6 +542,82 @@ describe("POST /api/events/:id/book", () => {
     }
   });
 
+// Test 32: Prevent deletion of booked event
+it("should prevent deleting an event with existing bookings", async () => {
+  const bookingResponse = await bookTickets(2);
 
-  
+  expect(bookingResponse.status).toBe(201);
+
+  const response = await request(app)
+    .delete(`/api/events/${eventId}`)
+    .set("Authorization", `Bearer ${adminToken}`);
+
+  expect(response.status).toBe(409);
+
+  expect(
+    await Event.findById(eventId)
+  ).not.toBeNull();
+
+  expect(
+    await Booking.countDocuments({ eventId })
+  ).toBe(1);
+});
+
+// Test 33: Preserve cancelled booking history
+it("should prevent deleting an event with cancelled booking history", async () => {
+  const bookingResponse = await bookTickets(2);
+
+  expect(bookingResponse.status).toBe(201);
+
+  await Booking.findByIdAndUpdate(
+    bookingResponse.body.data.id,
+    {
+      status: "CANCELLED",
+      cancelledAt: new Date(),
+    }
+  );
+
+  const response = await request(app)
+    .delete(`/api/events/${eventId}`)
+    .set("Authorization", `Bearer ${adminToken}`);
+
+  expect(response.status).toBe(409);
+
+  expect(
+    await Event.findById(eventId)
+  ).not.toBeNull();
+});
+
+// Test 34: Concurrent booking and deletion
+it("should prevent orphaned bookings during concurrent booking and deletion", async () => {
+  const [bookingResponse, deleteResponse] =
+    await Promise.all([
+      bookTickets(2),
+
+      request(app)
+        .delete(`/api/events/${eventId}`)
+        .set(
+          "Authorization",
+          `Bearer ${adminToken}`
+        ),
+    ]);
+
+  const event = await Event.findById(eventId);
+
+  const bookings = await Booking.find({
+    eventId,
+  });
+
+  if (bookingResponse.status === 201) {
+    expect(deleteResponse.status).toBe(409);
+    expect(event).not.toBeNull();
+    expect(bookings).toHaveLength(1);
+    expect(event?.seatsAvailable).toBe(98);
+  } else {
+    expect(bookingResponse.status).toBe(404);
+    expect(deleteResponse.status).toBe(200);
+    expect(event).toBeNull();
+    expect(bookings).toHaveLength(0);
+  }
+});
 });
