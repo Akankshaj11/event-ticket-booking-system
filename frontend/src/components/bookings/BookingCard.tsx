@@ -24,11 +24,11 @@ export default function BookingCard({
     !eventStarted;
 
   return (
-    <article className="animate-slide-up flex flex-col justify-between overflow-hidden rounded-2xl border border-border/90 bg-white shadow-xs transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md">
+    <article className="animate-slide-up relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border/90 bg-white shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-primary/35 hover:shadow-xl hover:shadow-violet-900/10">
       <div
         className={`h-1.5 w-full ${
           booking.status === "CONFIRMED"
-            ? "bg-gradient-to-r from-emerald-500 to-teal-500"
+            ? "bg-gradient-to-r from-primary via-violet-500 to-accent"
             : "bg-slate-200"
         }`}
       />
@@ -70,7 +70,7 @@ export default function BookingCard({
               <div className="flex items-center gap-2">
                 <MapPin
                   size={16}
-                  className="shrink-0 text-primary"
+                  className="shrink-0 text-accent"
                   aria-hidden="true"
                 />
                 <span>{event.venue}</span>
@@ -83,7 +83,7 @@ export default function BookingCard({
             </p>
           )}
 
-          <div className="mt-4 grid grid-cols-2 gap-3 rounded-xl border border-dashed border-border bg-slate-50/80 p-3.5 text-sm">
+          <div className="mt-4 grid grid-cols-2 gap-3 rounded-xl border border-dashed border-border bg-background p-3.5 text-sm">
             <div>
               <p className="text-[11px] font-medium text-muted uppercase">
                 Tickets
@@ -108,7 +108,17 @@ export default function BookingCard({
           </div>
         </div>
 
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-dashed border-border pt-4">
+        {/* Ticket-stub perforated tear line */}
+        <div className="relative mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-dashed border-border pt-4">
+          <span
+            aria-hidden="true"
+            className="absolute -top-3 -left-9 h-5 w-5 rounded-full border border-border bg-background"
+          />
+          <span
+            aria-hidden="true"
+            className="absolute -top-3 -right-9 h-5 w-5 rounded-full border border-border bg-background"
+          />
+
           <div className="flex items-center gap-1.5 text-xs text-muted">
             <Clock size={14} aria-hidden="true" />
             <span>Booked {formatDateTime(booking.bookedAt)}</span>
@@ -118,7 +128,7 @@ export default function BookingCard({
             <Button
               variant="secondary"
               onClick={() => onRequestCancel(booking)}
-              className="border-red-200 px-4 py-2 text-xs text-danger hover:bg-red-50"
+              className="border-rose-200 px-4 py-2 text-xs text-danger hover:bg-rose-50"
             >
               Cancel Booking
             </Button>

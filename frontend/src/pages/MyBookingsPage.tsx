@@ -87,19 +87,24 @@ export default function MyBookingsPage() {
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
-      <div className="animate-slide-up flex flex-col justify-between gap-4 rounded-3xl border border-border/80 bg-gradient-to-br from-white via-white to-primary-light/40 p-6 shadow-xs sm:flex-row sm:items-center sm:p-8">
-        <div>
-          <h1 className="text-3xl font-extrabold tracking-tight text-heading">
+      <div className="animate-slide-up relative overflow-hidden rounded-3xl bg-gradient-to-br from-spotlight via-[#231546] to-[#3a1242] p-6 text-white shadow-xl shadow-violet-950/15 sm:flex sm:items-center sm:justify-between sm:p-8">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-16 right-8 h-48 w-48 rounded-full bg-rose-500/20 blur-3xl"
+        />
+        <div className="relative">
+          <h1 className="text-3xl font-extrabold tracking-tight text-white">
             My Bookings
           </h1>
-          <p className="mt-1.5 text-sm text-muted">
-            Track your confirmed tickets, event passes, and cancellations.
+          <p className="mt-1.5 text-sm text-violet-200/85">
+            Track your confirmed passes, upcoming experiences, and
+            cancellations.
           </p>
         </div>
 
         <Link
           to="/"
-          className="inline-flex w-fit items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-primary-dark"
+          className="relative mt-4 inline-flex w-fit items-center gap-2 rounded-xl bg-gradient-to-r from-primary to-accent px-4 py-2.5 text-sm font-semibold text-white shadow-md transition-all hover:-translate-y-0.5 hover:shadow-lg active:scale-[0.98] sm:mt-0"
         >
           <Ticket size={16} aria-hidden="true" />
           Explore Events
@@ -121,10 +126,10 @@ export default function MyBookingsPage() {
                 key={tab.key}
                 type="button"
                 onClick={() => setActiveTab(tab.key)}
-                className={`rounded-xl px-4 py-2 text-sm font-semibold transition-all ${
+                className={`rounded-xl px-4 py-2 text-sm font-semibold transition-all active:scale-95 ${
                   activeTab === tab.key
-                    ? "bg-primary text-white shadow-xs"
-                    : "bg-white text-muted ring-1 ring-border hover:bg-slate-50 hover:text-heading"
+                    ? "bg-gradient-to-r from-primary to-accent text-white shadow-sm"
+                    : "bg-white text-muted ring-1 ring-border hover:bg-primary-light/40 hover:text-heading"
                 }`}
               >
                 {tab.label}

@@ -53,20 +53,25 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-8">
-      <div className="animate-slide-up flex flex-col justify-between gap-4 rounded-3xl border border-border/80 bg-gradient-to-br from-white via-white to-primary-light/40 p-6 shadow-xs sm:flex-row sm:items-center">
-        <div>
-          <h1 className="text-3xl font-extrabold tracking-tight text-heading">
+      <div className="animate-slide-up relative overflow-hidden rounded-3xl bg-gradient-to-br from-spotlight via-[#231546] to-[#3a1242] p-6 text-white shadow-xl shadow-violet-950/15 sm:flex sm:items-center sm:justify-between">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-16 right-10 h-48 w-48 rounded-full bg-rose-500/20 blur-3xl"
+        />
+
+        <div className="relative">
+          <h1 className="text-3xl font-extrabold tracking-tight text-white">
             Dashboard
           </h1>
-          <p className="mt-1.5 text-sm text-muted">
+          <p className="mt-1.5 text-sm text-violet-200/85">
             Live overview of upcoming events, seat inventory, and pricing.
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-3">
+        <div className="relative mt-4 flex flex-wrap gap-3 sm:mt-0">
           <Link
             to="/admin/events"
-            className="inline-flex items-center gap-2 rounded-xl border border-border bg-white px-4 py-2.5 text-sm font-semibold text-heading transition-colors hover:bg-slate-50"
+            className="inline-flex items-center gap-2 rounded-xl bg-white/10 px-4 py-2.5 text-sm font-semibold text-white ring-1 ring-white/15 backdrop-blur transition-colors hover:bg-white/20"
           >
             <CalendarDays size={16} aria-hidden="true" />
             Manage Events
@@ -74,7 +79,7 @@ export default function DashboardPage() {
 
           <Link
             to="/admin/events/new"
-            className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-primary-dark"
+            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-primary to-accent px-4 py-2.5 text-sm font-semibold text-white shadow-md transition-all hover:-translate-y-0.5 hover:shadow-lg active:scale-[0.98]"
           >
             <PlusCircle size={16} aria-hidden="true" />
             Create Event
@@ -187,7 +192,7 @@ export default function DashboardPage() {
                           <span
                             className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold ${
                               isSoldOut
-                                ? "bg-red-50 text-danger"
+                                ? "bg-rose-50 text-danger"
                                 : isLow
                                   ? "bg-amber-50 text-warning"
                                   : "bg-emerald-50 text-success"
@@ -201,7 +206,7 @@ export default function DashboardPage() {
 
                           <Link
                             to={`/admin/events/${ev.id}/edit`}
-                            className="rounded-lg border border-border px-3 py-1.5 text-xs font-semibold text-heading transition-colors hover:bg-slate-50"
+                            className="rounded-lg border border-border px-3 py-1.5 text-xs font-semibold text-heading transition-colors hover:bg-primary-light/40 hover:text-primary"
                           >
                             Edit
                           </Link>
@@ -215,9 +220,7 @@ export default function DashboardPage() {
 
             {/* Category Breakdown */}
             <section className="rounded-2xl border border-border/90 bg-white p-6 shadow-xs">
-              <h2 className="text-lg font-bold text-heading">
-                Category Mix
-              </h2>
+              <h2 className="text-lg font-bold text-heading">Category Mix</h2>
               <p className="mt-0.5 text-xs text-muted">
                 Distribution of upcoming events
               </p>
@@ -240,7 +243,7 @@ export default function DashboardPage() {
                       </div>
                       <div className="h-2 overflow-hidden rounded-full bg-slate-100">
                         <div
-                          className="h-full rounded-full bg-gradient-to-r from-primary to-violet-500 transition-all duration-500"
+                          className="h-full rounded-full bg-gradient-to-r from-primary to-accent transition-all duration-500"
                           style={{ width: `${cat.percent}%` }}
                         />
                       </div>
