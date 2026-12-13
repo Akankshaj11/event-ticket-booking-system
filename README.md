@@ -429,44 +429,6 @@ npm run test:coverage
 
 ---
 
-## Application Screenshots
-
-### Homepage
-
-![Homepage](./docs/screenshots/homepage.png)
-
-### Authentication
-
-![Login](./docs/screenshots/login.png)
-
-![Registration](./docs/screenshots/register.png)
-
-### Event Search and Filtering
-
-![Event Search](./docs/screenshots/event-search.png)
-
-### Ticket Booking
-
-![Ticket Booking](./docs/screenshots/ticket-booking.png)
-
-### My Bookings
-
-![My Bookings](./docs/screenshots/my-bookings.png)
-
-### Admin Dashboard
-
-![Admin Dashboard](./docs/screenshots/admin-dashboard.png)
-
-### Event Management
-
-![Manage Events](./docs/screenshots/manage-events.png)
-
-### Mobile View
-
-![Mobile View](./docs/screenshots/mobile-view.png)
-
----
-
 ## Security
 
 The application incorporates the following security measures:
