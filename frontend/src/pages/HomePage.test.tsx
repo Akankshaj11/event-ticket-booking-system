@@ -238,4 +238,48 @@ describe("HomePage", () => {
 
     expect(screen.getByText("23 seats left")).toBeInTheDocument();
   });
+
+  it("sorts events by price and clears active filters cleanly", async () => {
+    const user = userEvent.setup();
+    vi.mocked(eventService.getUpcomingEvents).mockResolvedValue(mockEvents);
+
+    renderHomePage(authedState);
+
+    await waitFor(() => {
+      expect(screen.getByText("React India Summit")).toBeInTheDocument();
+    });
+
+    await user.selectOptions(
+      screen.getByLabelText("Sort events"),
+      "PRICE_ASC"
+    );
+
+    const headings = screen.getAllByRole("heading", { level: 2 });
+    expect(headings[0]).toHaveTextContent("Community Design Meetup");
+
+    await user.click(screen.getByRole("button", { name: "Music" }));
+    expect(screen.queryByText("React India Summit")).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Clear all" }));
+    expect(screen.getByText("React India Summit")).toBeInTheDocument();
+  });
+
+  it("supports quick ticket quantity presets in booking modal", async () => {
+    const user = userEvent.setup();
+    vi.mocked(eventService.getUpcomingEvents).mockResolvedValue(mockEvents);
+
+    renderHomePage(authedState);
+
+    await waitFor(() => {
+      expect(screen.getByText("React India Summit")).toBeInTheDocument();
+    });
+
+    const bookButtons = screen.getAllByRole("button", { name: "Book Tickets" });
+    await user.click(bookButtons[0]);
+
+    const dialog = screen.getByRole("dialog");
+    await user.click(within(dialog).getByRole("button", { name: "2 seats" }));
+
+    expect(within(dialog).getByText("₹2,998.00")).toBeInTheDocument();
+  });
 });
