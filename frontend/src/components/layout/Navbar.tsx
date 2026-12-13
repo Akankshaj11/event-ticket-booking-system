@@ -1,6 +1,13 @@
 import { useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
-import { Ticket, Menu, X, LogOut, ShieldCheck, User as UserIcon } from "lucide-react";
+import {
+  Ticket,
+  Menu,
+  X,
+  LogOut,
+  ShieldCheck,
+  User as UserIcon,
+} from "lucide-react";
 import toast from "react-hot-toast";
 
 import { useAuth } from "../../hooks/useAuth";
@@ -18,27 +25,29 @@ export default function Navbar() {
   };
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-    isActive
-      ? "text-sm font-semibold text-primary"
-      : "text-sm font-medium text-muted transition-colors hover:text-primary";
+    `rounded-xl px-3.5 py-2 text-sm font-medium transition-all duration-200 ${
+      isActive
+        ? "bg-primary-light font-semibold text-primary"
+        : "text-muted hover:bg-slate-100/80 hover:text-heading"
+    }`;
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-border/80 bg-white/85 backdrop-blur-md">
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           to="/"
-          className="flex items-center gap-2.5"
+          className="group flex items-center gap-2.5"
           onClick={() => setIsMenuOpen(false)}
         >
-          <div className="rounded-xl bg-primary p-2 text-white shadow-xs">
-            <Ticket size={22} aria-hidden="true" />
+          <div className="rounded-xl bg-primary p-2 text-white shadow-sm transition-transform duration-200 group-hover:scale-105">
+            <Ticket size={21} aria-hidden="true" />
           </div>
           <span className="text-xl font-bold tracking-tight text-heading">
             Evently
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex">
+        <nav className="hidden items-center gap-2 md:flex">
           <NavLink to="/" end className={navLinkClass}>
             Explore Events
           </NavLink>
@@ -62,8 +71,8 @@ export default function Navbar() {
         <div className="hidden items-center gap-3 md:flex">
           {isAuthenticated && user ? (
             <>
-              <div className="flex items-center gap-2.5 rounded-xl border border-border bg-slate-50 px-3 py-1.5">
-                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary-light text-xs font-bold text-primary">
+              <div className="flex items-center gap-2.5 rounded-xl border border-border bg-slate-50/80 px-3 py-1.5">
+                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary text-xs font-bold text-white">
                   {user.name.charAt(0).toUpperCase()}
                 </div>
                 <div className="text-left leading-tight">
@@ -81,7 +90,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-white px-3.5 py-2 text-sm font-semibold text-heading transition-colors hover:bg-slate-50"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-white px-3.5 py-2 text-sm font-semibold text-heading transition-all hover:border-slate-300 hover:bg-slate-50"
               >
                 <LogOut size={15} aria-hidden="true" />
                 Logout
@@ -98,7 +107,7 @@ export default function Navbar() {
 
               <Link
                 to="/register"
-                className="rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-primary-dark"
+                className="rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-primary-dark"
               >
                 Get Started
               </Link>
@@ -118,10 +127,10 @@ export default function Navbar() {
       </div>
 
       {isMenuOpen && (
-        <nav className="space-y-3 border-t border-border bg-white px-6 py-5 md:hidden">
+        <nav className="animate-fade-in space-y-2 border-t border-border bg-white px-6 py-5 md:hidden">
           {isAuthenticated && user && (
             <div className="mb-3 flex items-center gap-3 rounded-xl border border-border bg-slate-50 p-3">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary-light text-sm font-bold text-primary">
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-sm font-bold text-white">
                 <UserIcon size={18} aria-hidden="true" />
               </div>
               <div className="min-w-0">
@@ -136,7 +145,7 @@ export default function Navbar() {
           <Link
             to="/"
             onClick={() => setIsMenuOpen(false)}
-            className="block rounded-lg py-1.5 text-sm font-medium text-heading hover:text-primary"
+            className="block rounded-xl px-3 py-2 text-sm font-medium text-heading transition-colors hover:bg-slate-50 hover:text-primary"
           >
             Explore Events
           </Link>
@@ -145,7 +154,7 @@ export default function Navbar() {
             <Link
               to="/my-bookings"
               onClick={() => setIsMenuOpen(false)}
-              className="block rounded-lg py-1.5 text-sm font-medium text-heading hover:text-primary"
+              className="block rounded-xl px-3 py-2 text-sm font-medium text-heading transition-colors hover:bg-slate-50 hover:text-primary"
             >
               My Bookings
             </Link>
@@ -155,7 +164,7 @@ export default function Navbar() {
             <Link
               to="/admin"
               onClick={() => setIsMenuOpen(false)}
-              className="flex items-center gap-2 rounded-lg py-1.5 text-sm font-semibold text-primary"
+              className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-primary hover:bg-primary-light/60"
             >
               <ShieldCheck size={16} aria-hidden="true" />
               Admin Panel

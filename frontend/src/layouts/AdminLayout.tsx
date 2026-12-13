@@ -45,16 +45,16 @@ export default function AdminLayout() {
 
   return (
     <div className="min-h-screen bg-background md:flex">
-      <aside className="border-b border-border bg-white p-4 md:flex md:min-h-screen md:w-64 md:shrink-0 md:flex-col md:justify-between md:border-b-0 md:border-r md:p-5">
+      <aside className="border-b border-border bg-white p-4 md:sticky md:top-0 md:flex md:h-screen md:w-64 md:shrink-0 md:flex-col md:justify-between md:border-b-0 md:border-r md:p-5">
         <div>
           <div className="flex items-center justify-between md:mb-8">
-            <Link to="/admin" className="flex items-center gap-3">
-              <div className="rounded-xl bg-primary p-2 text-white shadow-xs">
+            <Link to="/admin" className="group flex items-center gap-3">
+              <div className="rounded-xl bg-primary p-2 text-white shadow-sm transition-transform duration-200 group-hover:scale-105">
                 <Ticket size={22} aria-hidden="true" />
               </div>
               <div>
                 <h2 className="font-bold text-heading">Evently</h2>
-                <p className="text-xs text-muted">Admin Panel</p>
+                <p className="text-xs font-medium text-muted">Admin Studio</p>
               </div>
             </Link>
 
@@ -71,7 +71,7 @@ export default function AdminLayout() {
 
           <nav
             className={`${
-              mobileOpen ? "mt-4 flex" : "hidden"
+              mobileOpen ? "mt-4 flex animate-fade-in" : "hidden"
             } flex-col gap-1.5 md:flex`}
           >
             {navigation.map((item) => {
@@ -87,10 +87,10 @@ export default function AdminLayout() {
                     flex items-center gap-3
                     rounded-xl px-4 py-3
                     text-sm font-medium
-                    transition-colors
+                    transition-all duration-200
                     ${
                       isActive
-                        ? "bg-primary-light font-semibold text-primary"
+                        ? "bg-primary text-white shadow-sm"
                         : "text-muted hover:bg-slate-100 hover:text-heading"
                     }
                   `}
@@ -105,15 +105,20 @@ export default function AdminLayout() {
 
         <div
           className={`${
-            mobileOpen ? "mt-4 block" : "hidden"
-          } space-y-3 border-t border-border pt-4 md:mt-8 md:block`}
+            mobileOpen ? "mt-4 block animate-fade-in" : "hidden"
+          } space-y-2.5 border-t border-border pt-4 md:mt-8 md:block`}
         >
           {user && (
-            <div className="rounded-xl bg-slate-50 px-3 py-2.5">
-              <p className="truncate text-xs font-semibold text-heading">
-                {user.name}
-              </p>
-              <p className="truncate text-xs text-muted">{user.email}</p>
+            <div className="flex items-center gap-2.5 rounded-xl bg-slate-50 px-3 py-2.5">
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary text-xs font-bold text-white">
+                {user.name.charAt(0).toUpperCase()}
+              </div>
+              <div className="min-w-0">
+                <p className="truncate text-xs font-semibold text-heading">
+                  {user.name}
+                </p>
+                <p className="truncate text-[11px] text-muted">{user.email}</p>
+              </div>
             </div>
           )}
 
@@ -137,7 +142,7 @@ export default function AdminLayout() {
       </aside>
 
       <main className="min-w-0 flex-1 p-5 sm:p-6 md:p-8">
-        <div className="mx-auto max-w-6xl">
+        <div className="mx-auto max-w-6xl animate-fade-in">
           <Outlet />
         </div>
       </main>

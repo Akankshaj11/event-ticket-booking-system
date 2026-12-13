@@ -109,9 +109,13 @@ export default function AuthProvider({ children }: AuthProviderProps) {
 
   const register = useCallback(
     async (input: RegisterInput): Promise<User> => {
-      return registerUser(input);
+      await registerUser(input);
+      return login({
+        email: input.email,
+        password: input.password,
+      });
     },
-    []
+    [login]
   );
 
   const logout = useCallback(() => {

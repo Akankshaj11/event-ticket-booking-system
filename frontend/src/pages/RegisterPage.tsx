@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Eye, EyeOff, UserPlus } from "lucide-react";
+import { Check, Eye, EyeOff, Sparkles, UserPlus } from "lucide-react";
 import toast from "react-hot-toast";
 
 import Button from "../components/common/Button";
@@ -30,6 +30,10 @@ export default function RegisterPage() {
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [apiError, setApiError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const hasMinLength = password.length >= 8;
+  const passwordsMatch =
+    confirmPassword.length > 0 && confirmPassword === password;
 
   const clearFieldError = (field: keyof FieldErrors) => {
     if (fieldErrors[field]) {
@@ -77,14 +81,16 @@ export default function RegisterPage() {
     setIsSubmitting(true);
 
     try {
-      await register({
+      const signedInUser = await register({
         name: name.trim(),
         email: email.trim(),
         password,
       });
 
-      toast.success("Account created! Please sign in.");
-      navigate("/login", { replace: true });
+      toast.success(`Welcome to Evently, ${signedInUser.name}!`);
+      navigate(signedInUser.role === "ADMIN" ? "/admin" : "/", {
+        replace: true,
+      });
     } catch (error) {
       setApiError(getErrorMessage(error));
     } finally {
@@ -93,13 +99,17 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="rounded-2xl border border-border bg-white p-6 shadow-sm sm:p-8">
+    <div className="animate-slide-up rounded-2xl border border-border/80 bg-white/95 p-6 shadow-lg shadow-slate-200/50 backdrop-blur sm:p-8">
       <div className="mb-6">
-        <h1 className="text-2xl font-bold tracking-tight text-heading">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-primary-light px-3 py-1 text-xs font-semibold text-primary">
+          <Sparkles size={13} aria-hidden="true" />
+          Instant Dashboard Access
+        </span>
+        <h1 className="mt-3 text-2xl font-bold tracking-tight text-heading">
           Create your account
         </h1>
         <p className="mt-1.5 text-sm text-muted">
-          Start discovering amazing events and booking seats in seconds.
+          Sign up in seconds and go straight to discovering live events.
         </p>
       </div>
 
@@ -181,6 +191,26 @@ export default function RegisterPage() {
             clearFieldError("confirmPassword");
           }}
         />
+
+        {/* Live Password Guidance */}
+        <div className="flex flex-wrap gap-3 pt-0.5 text-xs">
+          <span
+            className={`inline-flex items-center gap-1 transition-colors ${
+              hasMinLength ? "font-medium text-success" : "text-muted"
+            }`}
+          >
+            <Check size={13} aria-hidden="true" />
+            At least 8 characters
+          </span>
+          <span
+            className={`inline-flex items-center gap-1 transition-colors ${
+              passwordsMatch ? "font-medium text-success" : "text-muted"
+            }`}
+          >
+            <Check size={13} aria-hidden="true" />
+            Passwords match
+          </span>
+        </div>
 
         <Button
           type="submit"

@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Eye, EyeOff, LogIn } from "lucide-react";
+import { Eye, EyeOff, LogIn, Sparkles } from "lucide-react";
 import toast from "react-hot-toast";
 
 import Button from "../components/common/Button";
@@ -85,18 +85,22 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="rounded-2xl border border-border bg-white p-6 shadow-sm sm:p-8">
+    <div className="animate-slide-up rounded-2xl border border-border/80 bg-white/95 p-6 shadow-lg shadow-slate-200/50 backdrop-blur sm:p-8">
       <div className="mb-6">
-        <h1 className="text-2xl font-bold tracking-tight text-heading">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-primary-light px-3 py-1 text-xs font-semibold text-primary">
+          <Sparkles size={13} aria-hidden="true" />
+          Evently Account
+        </span>
+        <h1 className="mt-3 text-2xl font-bold tracking-tight text-heading">
           Welcome back
         </h1>
         <p className="mt-1.5 text-sm text-muted">
-          Sign in to your Evently account to discover and manage your tickets.
+          Sign in to explore upcoming events and manage your bookings.
         </p>
       </div>
 
       {apiError && (
-        <div className="mb-5">
+        <div className="mb-5 animate-fade-in">
           <ErrorMessage message={apiError} />
         </div>
       )}

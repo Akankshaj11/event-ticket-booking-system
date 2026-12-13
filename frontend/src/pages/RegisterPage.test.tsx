@@ -33,6 +33,7 @@ const renderRegisterPage = (authValue: AuthContextType) =>
       <MemoryRouter initialEntries={["/register"]}>
         <Routes>
           <Route path="/register" element={<RegisterPage />} />
+          <Route path="/" element={<div>Dashboard Destination</div>} />
           <Route path="/login" element={<div>Login Destination</div>} />
         </Routes>
       </MemoryRouter>
@@ -83,7 +84,7 @@ describe("RegisterPage", () => {
     expect(registerMock).not.toHaveBeenCalled();
   });
 
-  it("registers user and redirects to login page", async () => {
+  it("registers user and takes them directly to the dashboard without visiting login", async () => {
     const user = userEvent.setup();
     const registerMock = vi.fn().mockResolvedValue({
       id: "u1",
@@ -111,7 +112,8 @@ describe("RegisterPage", () => {
       });
     });
 
-    expect(screen.getByText("Login Destination")).toBeInTheDocument();
+    expect(screen.getByText("Dashboard Destination")).toBeInTheDocument();
+    expect(screen.queryByText("Login Destination")).not.toBeInTheDocument();
   });
 
   it("displays API error when registration fails", async () => {

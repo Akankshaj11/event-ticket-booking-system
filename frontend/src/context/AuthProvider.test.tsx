@@ -21,7 +21,8 @@ const mockUser = {
 };
 
 function AuthTestConsumer() {
-  const { user, token, isAuthenticated, isLoading, login, logout } = useAuth();
+  const { user, token, isAuthenticated, isLoading, login, register, logout } =
+    useAuth();
 
   if (isLoading) {
     return <div>Loading auth...</div>;
@@ -44,6 +45,18 @@ function AuthTestConsumer() {
         }
       >
         Trigger Login
+      </button>
+      <button
+        type="button"
+        onClick={() =>
+          void register({
+            name: "Akanksha",
+            email: "akanksha@example.com",
+            password: "password123",
+          })
+        }
+      >
+        Trigger Register
       </button>
       <button type="button" onClick={logout}>
         Trigger Logout
@@ -153,6 +166,44 @@ describe("AuthProvider", () => {
     });
 
     expect(localStorage.getItem("evently_token")).toBeNull();
+  });
+
+  it("automatically signs in user immediately after successful registration", async () => {
+    const user = userEvent.setup();
+    vi.mocked(authService.registerUser).mockResolvedValue(mockUser);
+    vi.mocked(authService.loginUser).mockResolvedValue({
+      token: "registered-jwt-token",
+      user: mockUser,
+    });
+
+    render(
+      <AuthProvider>
+        <AuthTestConsumer />
+      </AuthProvider>
+    );
+
+    await waitFor(() => {
+      expect(screen.getByTestId("auth-status")).toHaveTextContent("guest");
+    });
+
+    await user.click(screen.getByRole("button", { name: "Trigger Register" }));
+
+    await waitFor(() => {
+      expect(screen.getByTestId("auth-status")).toHaveTextContent(
+        "authenticated"
+      );
+    });
+
+    expect(authService.registerUser).toHaveBeenCalledWith({
+      name: "Akanksha",
+      email: "akanksha@example.com",
+      password: "password123",
+    });
+    expect(authService.loginUser).toHaveBeenCalledWith({
+      email: "akanksha@example.com",
+      password: "password123",
+    });
+    expect(localStorage.getItem("evently_token")).toBe("registered-jwt-token");
   });
 
   it("throws descriptive error when useAuth is used outside AuthProvider", () => {

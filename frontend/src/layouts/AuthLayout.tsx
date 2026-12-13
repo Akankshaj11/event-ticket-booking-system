@@ -3,10 +3,19 @@ import { Ticket } from "lucide-react";
 
 export default function AuthLayout() {
   return (
-    <div className="flex min-h-screen flex-col bg-gradient-to-b from-primary-light/40 via-background to-background">
-      <header className="mx-auto w-full max-w-7xl px-6 py-6">
-        <Link to="/" className="inline-flex items-center gap-2.5">
-          <div className="rounded-xl bg-primary p-2 text-white shadow-xs">
+    <div className="relative flex min-h-screen flex-col overflow-hidden bg-background">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-grid-pattern opacity-60"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-28 left-1/2 h-96 w-[44rem] -translate-x-1/2 rounded-full bg-indigo-500/10 blur-3xl"
+      />
+
+      <header className="relative z-10 mx-auto w-full max-w-7xl px-6 py-6">
+        <Link to="/" className="group inline-flex items-center gap-2.5">
+          <div className="rounded-xl bg-primary p-2 text-white shadow-sm transition-transform duration-200 group-hover:scale-105">
             <Ticket size={22} aria-hidden="true" />
           </div>
           <span className="text-xl font-bold tracking-tight text-heading">
@@ -15,7 +24,7 @@ export default function AuthLayout() {
         </Link>
       </header>
 
-      <main className="flex flex-1 items-center justify-center px-4 py-8 sm:py-12">
+      <main className="relative z-10 flex flex-1 items-center justify-center px-4 py-8 sm:py-12">
         <div className="w-full max-w-md">
           <Outlet />
         </div>
