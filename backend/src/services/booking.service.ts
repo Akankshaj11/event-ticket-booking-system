@@ -5,6 +5,7 @@ import Booking from "../models/Booking";
 
 import { AppError } from "../utils/AppError";
 import { formatBooking } from "../utils/booking.mapper";
+import { formatEvent } from "../utils/event.mapper";
 
 import type {
   BookTicketsInput,
@@ -160,4 +161,81 @@ export const bookTickets = async (
     // Step 11: Close MongoDB session
     await session.endSession();
   }
+};
+
+
+
+
+export const getMyBookings = async (
+  userId: string
+) => {
+  // Step 1: Validate authenticated user ID
+  if (!mongoose.isObjectIdOrHexString(userId)) {
+    throw new AppError(
+      401,
+      "Invalid authenticated user"
+    );
+  }
+
+  // Step 2: Retrieve only the user's bookings
+  const bookings = await Booking.find({
+    userId,
+  }).sort({
+    bookedAt: -1,
+    _id: -1,
+  });
+
+  // Step 3: Return empty array when no bookings exist
+  if (bookings.length === 0) {
+    return [];
+  }
+
+  // Step 4: Extract unique event IDs
+  const eventIds = [
+    ...new Set(
+      bookings.map(
+        (booking) => booking.eventId.toString()
+      )
+    ),
+  ];
+
+  // Step 5: Retrieve associated events
+  const events = await Event.find({
+    _id: {
+      $in: eventIds,
+    },
+  });
+
+  // Step 6: Create event lookup map
+  const eventMap = new Map(
+    events.map((event) => [
+      event._id.toString(),
+      event,
+    ])
+  );
+
+  const now = new Date();
+
+  // Step 7: Format booking history
+  return bookings.map((booking) => {
+    const event = eventMap.get(
+      booking.eventId.toString()
+    );
+
+    // Determine cancellation eligibility
+    const canCancel =
+      booking.status === "CONFIRMED" &&
+      event !== undefined &&
+      event.eventDate > now;
+
+    return {
+      ...formatBooking(booking),
+
+      event: event
+        ? formatEvent(event)
+        : null,
+
+      canCancel,
+    };
+  });
 };
