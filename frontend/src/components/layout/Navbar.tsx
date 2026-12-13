@@ -27,8 +27,8 @@ export default function Navbar() {
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
     `rounded-xl px-3.5 py-2 text-sm font-medium transition-all duration-200 ${
       isActive
-        ? "bg-primary-light font-semibold text-primary"
-        : "text-muted hover:bg-slate-100/80 hover:text-heading"
+        ? "bg-primary-light font-semibold text-primary shadow-2xs"
+        : "text-muted hover:bg-primary-light/50 hover:text-heading"
     }`;
 
   return (
@@ -39,10 +39,10 @@ export default function Navbar() {
           className="group flex items-center gap-2.5"
           onClick={() => setIsMenuOpen(false)}
         >
-          <div className="rounded-xl bg-primary p-2 text-white shadow-sm transition-transform duration-200 group-hover:scale-105">
+          <div className="rounded-xl bg-gradient-to-br from-primary to-accent p-2 text-white shadow-sm shadow-violet-600/20 transition-transform duration-200 group-hover:scale-105 group-hover:-rotate-3">
             <Ticket size={21} aria-hidden="true" />
           </div>
-          <span className="text-xl font-bold tracking-tight text-heading">
+          <span className="text-xl font-extrabold tracking-tight text-heading">
             Evently
           </span>
         </Link>
@@ -71,8 +71,8 @@ export default function Navbar() {
         <div className="hidden items-center gap-3 md:flex">
           {isAuthenticated && user ? (
             <>
-              <div className="flex items-center gap-2.5 rounded-xl border border-border bg-slate-50/80 px-3 py-1.5">
-                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary text-xs font-bold text-white">
+              <div className="flex items-center gap-2.5 rounded-xl border border-border bg-white px-3 py-1.5 shadow-2xs">
+                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-primary to-accent text-xs font-bold text-white">
                   {user.name.charAt(0).toUpperCase()}
                 </div>
                 <div className="text-left leading-tight">
@@ -90,7 +90,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-white px-3.5 py-2 text-sm font-semibold text-heading transition-all hover:border-slate-300 hover:bg-slate-50"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-white px-3.5 py-2 text-sm font-semibold text-heading transition-all hover:border-rose-200 hover:bg-rose-50/70 hover:text-accent active:scale-[0.98]"
               >
                 <LogOut size={15} aria-hidden="true" />
                 Logout
@@ -100,14 +100,14 @@ export default function Navbar() {
             <>
               <Link
                 to="/login"
-                className="rounded-xl px-4 py-2.5 text-sm font-semibold text-heading transition-colors hover:bg-slate-100"
+                className="rounded-xl px-4 py-2.5 text-sm font-semibold text-heading transition-colors hover:bg-primary-light/50 hover:text-primary"
               >
                 Login
               </Link>
 
               <Link
                 to="/register"
-                className="rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-primary-dark"
+                className="rounded-xl bg-gradient-to-r from-primary to-violet-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-violet-600/20 transition-all hover:-translate-y-0.5 hover:from-primary-dark hover:to-violet-700 hover:shadow-md"
               >
                 Get Started
               </Link>
@@ -120,17 +120,17 @@ export default function Navbar() {
           aria-label={isMenuOpen ? "Close navigation" : "Open navigation"}
           aria-expanded={isMenuOpen}
           onClick={() => setIsMenuOpen((prev) => !prev)}
-          className="rounded-lg p-2 text-heading transition-colors hover:bg-slate-100 md:hidden"
+          className="rounded-lg p-2 text-heading transition-colors hover:bg-primary-light/50 md:hidden"
         >
           {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>
 
       {isMenuOpen && (
-        <nav className="animate-fade-in space-y-2 border-t border-border bg-white px-6 py-5 md:hidden">
+        <nav className="animate-slide-down space-y-2 border-t border-border bg-white px-6 py-5 md:hidden">
           {isAuthenticated && user && (
-            <div className="mb-3 flex items-center gap-3 rounded-xl border border-border bg-slate-50 p-3">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-sm font-bold text-white">
+            <div className="mb-3 flex items-center gap-3 rounded-xl border border-border bg-primary-light/30 p-3">
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-primary to-accent text-sm font-bold text-white">
                 <UserIcon size={18} aria-hidden="true" />
               </div>
               <div className="min-w-0">
@@ -145,7 +145,7 @@ export default function Navbar() {
           <Link
             to="/"
             onClick={() => setIsMenuOpen(false)}
-            className="block rounded-xl px-3 py-2 text-sm font-medium text-heading transition-colors hover:bg-slate-50 hover:text-primary"
+            className="block rounded-xl px-3 py-2 text-sm font-medium text-heading transition-colors hover:bg-primary-light/40 hover:text-primary"
           >
             Explore Events
           </Link>
@@ -154,7 +154,7 @@ export default function Navbar() {
             <Link
               to="/my-bookings"
               onClick={() => setIsMenuOpen(false)}
-              className="block rounded-xl px-3 py-2 text-sm font-medium text-heading transition-colors hover:bg-slate-50 hover:text-primary"
+              className="block rounded-xl px-3 py-2 text-sm font-medium text-heading transition-colors hover:bg-primary-light/40 hover:text-primary"
             >
               My Bookings
             </Link>
@@ -176,7 +176,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="flex w-full items-center justify-center gap-2 rounded-xl border border-border bg-white px-4 py-2.5 text-sm font-semibold text-heading hover:bg-slate-50"
+                className="flex w-full items-center justify-center gap-2 rounded-xl border border-border bg-white px-4 py-2.5 text-sm font-semibold text-heading hover:bg-rose-50 hover:text-accent"
               >
                 <LogOut size={16} aria-hidden="true" />
                 Logout
@@ -194,7 +194,7 @@ export default function Navbar() {
                 <Link
                   to="/register"
                   onClick={() => setIsMenuOpen(false)}
-                  className="block rounded-xl bg-primary px-4 py-2.5 text-center text-sm font-semibold text-white"
+                  className="block rounded-xl bg-gradient-to-r from-primary to-violet-600 px-4 py-2.5 text-center text-sm font-semibold text-white"
                 >
                   Get Started
                 </Link>

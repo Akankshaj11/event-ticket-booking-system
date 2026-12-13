@@ -49,12 +49,12 @@ export default function AdminLayout() {
         <div>
           <div className="flex items-center justify-between md:mb-8">
             <Link to="/admin" className="group flex items-center gap-3">
-              <div className="rounded-xl bg-primary p-2 text-white shadow-sm transition-transform duration-200 group-hover:scale-105">
+              <div className="rounded-xl bg-gradient-to-br from-primary to-accent p-2 text-white shadow-sm shadow-violet-600/20 transition-transform duration-200 group-hover:scale-105">
                 <Ticket size={22} aria-hidden="true" />
               </div>
               <div>
                 <h2 className="font-bold text-heading">Evently</h2>
-                <p className="text-xs font-medium text-muted">Admin Studio</p>
+                <p className="text-xs font-medium text-primary">Admin Studio</p>
               </div>
             </Link>
 
@@ -63,7 +63,7 @@ export default function AdminLayout() {
               aria-label={mobileOpen ? "Close admin menu" : "Open admin menu"}
               aria-expanded={mobileOpen}
               onClick={() => setMobileOpen((prev) => !prev)}
-              className="rounded-lg p-2 text-heading hover:bg-slate-100 md:hidden"
+              className="rounded-lg p-2 text-heading hover:bg-primary-light/50 md:hidden"
             >
               {mobileOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
@@ -71,7 +71,7 @@ export default function AdminLayout() {
 
           <nav
             className={`${
-              mobileOpen ? "mt-4 flex animate-fade-in" : "hidden"
+              mobileOpen ? "mt-4 flex animate-slide-down" : "hidden"
             } flex-col gap-1.5 md:flex`}
           >
             {navigation.map((item) => {
@@ -90,8 +90,8 @@ export default function AdminLayout() {
                     transition-all duration-200
                     ${
                       isActive
-                        ? "bg-primary text-white shadow-sm"
-                        : "text-muted hover:bg-slate-100 hover:text-heading"
+                        ? "bg-gradient-to-r from-primary to-violet-600 text-white shadow-sm shadow-violet-600/20"
+                        : "text-muted hover:bg-primary-light/50 hover:text-heading"
                     }
                   `}
                 >
@@ -109,8 +109,8 @@ export default function AdminLayout() {
           } space-y-2.5 border-t border-border pt-4 md:mt-8 md:block`}
         >
           {user && (
-            <div className="flex items-center gap-2.5 rounded-xl bg-slate-50 px-3 py-2.5">
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary text-xs font-bold text-white">
+            <div className="flex items-center gap-2.5 rounded-xl bg-primary-light/40 px-3 py-2.5">
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-primary to-accent text-xs font-bold text-white">
                 {user.name.charAt(0).toUpperCase()}
               </div>
               <div className="min-w-0">
@@ -124,7 +124,7 @@ export default function AdminLayout() {
 
           <Link
             to="/"
-            className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-muted transition-colors hover:bg-slate-100 hover:text-primary"
+            className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-muted transition-colors hover:bg-primary-light/40 hover:text-primary"
           >
             <ArrowLeft size={16} aria-hidden="true" />
             Back to Website
@@ -133,7 +133,7 @@ export default function AdminLayout() {
           <button
             type="button"
             onClick={handleLogout}
-            className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-danger transition-colors hover:bg-red-50"
+            className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-danger transition-colors hover:bg-rose-50"
           >
             <LogOut size={16} aria-hidden="true" />
             Sign Out

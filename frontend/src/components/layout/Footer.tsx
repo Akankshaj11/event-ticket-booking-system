@@ -6,7 +6,9 @@ export default function Footer() {
     <footer className="border-t border-border bg-white">
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 py-8 sm:flex-row">
         <div className="flex items-center gap-2.5">
-          <Ticket size={20} className="text-primary" aria-hidden="true" />
+          <div className="rounded-lg bg-gradient-to-br from-primary to-accent p-1.5 text-white">
+            <Ticket size={16} aria-hidden="true" />
+          </div>
           <span className="font-bold text-heading">Evently</span>
           <span className="hidden text-xs text-muted sm:inline">
             — Discover. Book. Experience.

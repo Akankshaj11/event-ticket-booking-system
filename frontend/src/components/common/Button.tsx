@@ -1,14 +1,9 @@
 import type { ButtonHTMLAttributes } from "react";
 import { LoaderCircle } from "lucide-react";
 
-type ButtonVariant =
-  | "primary"
-  | "secondary"
-  | "danger"
-  | "ghost";
+type ButtonVariant = "primary" | "secondary" | "danger" | "ghost";
 
-interface ButtonProps
-  extends ButtonHTMLAttributes<HTMLButtonElement> {
+interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
   isLoading?: boolean;
   loadingText?: string;
@@ -16,16 +11,16 @@ interface ButtonProps
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    "bg-primary text-white hover:bg-primary-dark",
+    "bg-gradient-to-r from-primary to-violet-600 text-white shadow-sm shadow-violet-600/20 hover:from-primary-dark hover:to-violet-700 hover:shadow-md hover:shadow-violet-600/25",
 
   secondary:
-    "border border-border bg-white text-heading hover:bg-slate-50",
+    "border border-border bg-white text-heading hover:border-violet-200 hover:bg-slate-50",
 
   danger:
-    "bg-danger text-white hover:bg-red-700",
+    "bg-danger text-white shadow-sm shadow-rose-500/20 hover:bg-accent-dark",
 
   ghost:
-    "text-muted hover:bg-slate-100 hover:text-heading",
+    "text-muted hover:bg-primary-light/60 hover:text-primary",
 };
 
 export default function Button({
@@ -48,11 +43,12 @@ export default function Button({
         inline-flex items-center justify-center
         gap-2 rounded-xl px-5 py-3
         text-sm font-semibold
-        transition-colors duration-200
+        transition-all duration-200
+        active:scale-[0.98]
         focus-visible:outline-2
         focus-visible:outline-offset-2
         focus-visible:outline-primary
-        disabled:opacity-50
+        disabled:opacity-50 disabled:active:scale-100
         ${variants[variant]}
         ${className}
       `}
@@ -64,7 +60,6 @@ export default function Button({
             className="animate-spin"
             aria-hidden="true"
           />
-
           {loadingText}
         </>
       ) : (
