@@ -4,11 +4,14 @@ import mongoose from "mongoose";
 import type {
   CreateEventInput,
   UpdateEventInput,
+  SearchEventInput,
 } from "../validators/event.validator";
 
 import { AppError } from "../utils/AppError";
 import { rupeesToPaise } from "../utils/money";
 import { formatEvent } from "../utils/event.mapper";
+
+import { escapeRegex } from "../utils/escapeRegex";
 
 export const createEvent = async (
   input: CreateEventInput
@@ -199,4 +202,121 @@ export const deleteEvent = async (
     eventCode: deletedEvent.eventCode,
     name: deletedEvent.name,
   };
+};
+
+
+
+
+export const searchEvents = async (
+  input: SearchEventInput
+) => {
+  const {
+    name,
+    venue,
+    category,
+    startDate,
+    endDate,
+    minPrice,
+    maxPrice,
+  } = input;
+
+  const now = new Date();
+
+  // Step 1: Always exclude past events
+  const dateFilter: {
+    $gt: Date;
+    $gte?: Date;
+    $lte?: Date;
+  } = {
+    $gt: now,
+  };
+
+  // Step 2: Apply starting date
+  if (startDate !== undefined) {
+    dateFilter.$gte = startDate;
+  }
+
+  // Step 3: Apply ending date
+  if (endDate !== undefined) {
+    dateFilter.$lte = endDate;
+  }
+
+  // Step 4: Initialize MongoDB filter
+  const filter: {
+    eventDate: typeof dateFilter;
+
+    name?: {
+      $regex: string;
+      $options: string;
+    };
+
+    venue?: {
+      $regex: string;
+      $options: string;
+    };
+
+    category?: {
+      $regex: string;
+      $options: string;
+    };
+
+    ticketPrice?: {
+      $gte?: number;
+      $lte?: number;
+    };
+  } = {
+    eventDate: dateFilter,
+  };
+
+  // Step 5: Filter by event name
+  if (name !== undefined) {
+    filter.name = {
+      $regex: escapeRegex(name),
+      $options: "i",
+    };
+  }
+
+  // Step 6: Filter by venue
+  if (venue !== undefined) {
+    filter.venue = {
+      $regex: escapeRegex(venue),
+      $options: "i",
+    };
+  }
+
+  // Step 7: Filter by category
+  if (category !== undefined) {
+    filter.category = {
+      $regex: `^${escapeRegex(category)}$`,
+      $options: "i",
+    };
+  }
+
+  // Step 8: Filter by ticket price
+  if (
+    minPrice !== undefined ||
+    maxPrice !== undefined
+  ) {
+    filter.ticketPrice = {};
+
+    if (minPrice !== undefined) {
+      filter.ticketPrice.$gte =
+        rupeesToPaise(minPrice);
+    }
+
+    if (maxPrice !== undefined) {
+      filter.ticketPrice.$lte =
+        rupeesToPaise(maxPrice);
+    }
+  }
+
+  // Step 9: Execute MongoDB query
+  const events = await Event.find(filter)
+    .sort({
+      eventDate: 1,
+      _id: 1,
+    });
+
+  // Step 10: Format response
+  return events.map(formatEvent);
 };

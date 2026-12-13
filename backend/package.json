@@ -11,7 +11,7 @@
     "test": "cross-env NODE_ENV=test jest --runInBand",
     "test:watch": "cross-env NODE_ENV=test jest --watch --runInBand",
     "test:coverage": "cross-env NODE_ENV=test jest --coverage --runInBand",
-    "seed:admin": "tsx src/scripts/seedAdmin.ts"
+    "seed:admin": "cross-env NODE_ENV=development tsx src/scripts/seedAdmin.ts"
   },
   "keywords": [],
   "author": "",

@@ -5,6 +5,7 @@ import {
   getUpcomingEvents,
   updateEvent,
   deleteEvent,
+  searchEvents,
 } from "../controllers/event.controller";
 
 import {
@@ -17,11 +18,13 @@ import {
 
 import {
   validate,
+  validateQuery,
 } from "../middleware/validate.middleware";
 
 import {
   createEventSchema,
   updateEventSchema,
+  searchEventSchema,
 } from "../validators/event.validator";
 
 const router = Router();
@@ -57,6 +60,14 @@ router.delete(
   authenticate,
   authorize("ADMIN"),
   deleteEvent
+);
+
+// Search and filter events
+router.get(
+  "/search",
+  authenticate,
+  validateQuery(searchEventSchema),
+  searchEvents
 );
 
 export default router;

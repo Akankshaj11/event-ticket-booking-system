@@ -9,9 +9,14 @@ import {
   getUpcomingEvents as getUpcomingEventsService,
   updateEvent as updateEventService,
   deleteEvent as deleteEventService,
+  searchEvents as searchEventsService,
 } from "../services/event.service";
 
 import { AppError } from "../utils/AppError";
+
+import type {
+  SearchEventInput,
+} from "../validators/event.validator";
 
 // Create event
 export const createEvent = async (
@@ -111,6 +116,32 @@ export const deleteEvent = async (
       success: true,
       message: "Event deleted successfully",
       data: event,
+    });
+
+  } catch (error) {
+    next(error);
+  }
+};
+
+
+
+export const searchEvents = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    const filters =
+      res.locals.validatedQuery as SearchEventInput;
+
+    const events = await searchEventsService(
+      filters
+    );
+
+    res.status(200).json({
+      success: true,
+      message: "Events retrieved successfully",
+      data: events,
     });
 
   } catch (error) {

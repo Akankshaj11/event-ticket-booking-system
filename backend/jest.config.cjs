@@ -30,7 +30,8 @@ module.exports = {
   coverageReporters: [
     "text",
     "html",
-    "json-summary"
+    "json-summary",
+    "lcov"
   ],
 
   testTimeout: 30000
