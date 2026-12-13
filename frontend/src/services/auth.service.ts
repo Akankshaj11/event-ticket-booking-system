@@ -2,14 +2,14 @@ import api from "./api";
 
 import type {
   ApiResponse,
-} from "../../types/api.types";
+} from "../types/api.types";
 
 import type {
   User,
   RegisterInput,
   LoginInput,
   LoginResponse,
-} from "../../types/auth.types";
+} from "../types/auth.types";
 
 export const registerUser = async (
   input: RegisterInput

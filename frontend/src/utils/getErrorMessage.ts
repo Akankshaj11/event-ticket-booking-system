@@ -2,7 +2,7 @@ import axios from "axios";
 
 import type {
   ApiErrorResponse,
-} from "../../types/api.types";
+} from "../types/api.types";
 
 export const getErrorMessage = (
   error: unknown

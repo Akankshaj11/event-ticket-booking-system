@@ -2,7 +2,7 @@ import api from "./api";
 
 import type {
   ApiResponse,
-} from "../../types/api.types";
+} from "../types/api.types";
 
 import type {
   Event,
@@ -10,7 +10,7 @@ import type {
   UpdateEventInput,
   EventFilters,
   DeletedEvent,
-} from "../../types/event.types";
+} from "../types/event.types";
 
 export const getUpcomingEvents =
   async (): Promise<Event[]> => {

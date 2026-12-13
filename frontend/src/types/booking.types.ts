@@ -18,7 +18,8 @@ export interface Booking {
 }
 
 export interface BookingWithEvent extends Booking {
-  event: Event;
+  event: Event | null;
+  canCancel?: boolean;
 }
 
 export interface BookTicketsInput {
@@ -27,4 +28,9 @@ export interface BookTicketsInput {
 
 export interface BookTicketsResponse extends Booking {
   remainingSeats: number;
+}
+
+export interface CancelBookingResponse extends Booking {
+  remainingSeats?: number;
+  canCancel?: boolean;
 }

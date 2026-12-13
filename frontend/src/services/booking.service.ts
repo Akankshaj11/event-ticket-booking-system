@@ -2,13 +2,13 @@ import api from "./api";
 
 import type {
   ApiResponse,
-} from "../../types/api.types";
+} from "../types/api.types";
 
 import type {
-  Booking,
   BookingWithEvent,
   BookTicketsResponse,
-} from "../../types/booking.types";
+  CancelBookingResponse,
+} from "../types/booking.types";
 
 export const bookTickets = async (
   eventId: string,
@@ -36,10 +36,10 @@ export const getMyBookings =
 
 export const cancelBooking = async (
   bookingId: string
-): Promise<Booking> => {
+): Promise<CancelBookingResponse> => {
 
   const response = await api.post<
-    ApiResponse<Booking>
+    ApiResponse<CancelBookingResponse>
   >(`/bookings/${bookingId}/cancel`);
 
   return response.data.data;

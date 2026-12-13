@@ -1,12 +1,6 @@
 # Dependencies
 node_modules/
 
-# Environment variables
-.env
-.env.test
-.env.local
-.env.production
-
 # Build output
 dist/
 build/
@@ -14,10 +8,17 @@ build/
 # Test coverage
 coverage/
 
+# Environment variables
+.env
+.env.*
+!.env.example
+
 # Logs
 *.log
 
-# Editor and OS files
+# Editor files
+.vscode/
+
+# Operating system files
 .DS_Store
 Thumbs.db
-.vscode/
