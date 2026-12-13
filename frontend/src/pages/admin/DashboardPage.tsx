@@ -123,7 +123,8 @@ export default function DashboardPage() {
             />
             <StatCard
               title="Avg. Ticket Price"
-              value={formatCurrency(stats.avgPrice)}
+              value={stats.avgPrice}
+              formatter={formatCurrency}
               subtitle="Across upcoming schedule"
               icon={IndianRupee}
               tone="primary"

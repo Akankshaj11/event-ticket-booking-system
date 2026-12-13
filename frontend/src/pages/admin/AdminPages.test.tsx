@@ -74,7 +74,9 @@ describe("Admin pages", () => {
     expect(screen.getByText("Upcoming Events")).toBeInTheDocument();
     expect(screen.getByText("Available Seats")).toBeInTheDocument();
     expect(screen.getByText("Sold Out Events")).toBeInTheDocument();
-    expect(screen.getByText("50")).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.getByText("50")).toBeInTheDocument();
+    });
   });
 
   it("allows adding seats and deleting an event from ManageEventsPage", async () => {
