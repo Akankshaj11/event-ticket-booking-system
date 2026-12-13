@@ -1,12 +1,14 @@
 import axios from "axios";
 
-const baseURL = import.meta.env.VITE_API_URL;
+const configuredUrl = import.meta.env.VITE_API_URL?.trim();
 
-if (!baseURL) {
-  throw new Error(
-    "VITE_API_URL is not configured"
-  );
-}
+const isLocalhostUrl = (url: string): boolean =>
+  /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/i.test(url);
+
+const baseURL =
+  import.meta.env.PROD && (!configuredUrl || isLocalhostUrl(configuredUrl))
+    ? "/api"
+    : configuredUrl || (import.meta.env.PROD ? "/api" : "http://localhost:5000/api");
 
 const api = axios.create({
   baseURL,

@@ -27,9 +27,26 @@ app.disable("x-powered-by");
 
 app.use(helmet());
 
+const allowedOrigins = Array.from(
+  new Set(
+    [
+      env.FRONTEND_URL,
+      process.env.VERCEL_URL
+        ? `https://${process.env.VERCEL_URL}`
+        : undefined,
+      process.env.VERCEL_BRANCH_URL
+        ? `https://${process.env.VERCEL_BRANCH_URL}`
+        : undefined,
+      process.env.VERCEL_PROJECT_PRODUCTION_URL
+        ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+        : undefined,
+    ].filter((origin): origin is string => Boolean(origin))
+  )
+);
+
 app.use(
   cors({
-    origin: env.FRONTEND_URL,
+    origin: allowedOrigins,
 
     methods: [
       "GET",
