@@ -9,6 +9,16 @@
     />
     <meta name="theme-color" content="#6d28d9" />
 
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem("evently_theme") === "dark") {
+            document.documentElement.classList.add("dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

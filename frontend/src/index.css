@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   /* Modern Live-Events & Ticketing Palette: Electric Violet + Coral Sunset */
   --color-primary: #6d28d9;
@@ -37,6 +39,19 @@
 
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+html.dark {
+  color-scheme: dark;
+  --color-background: #0d0a19;
+  --color-surface: #17122b;
+  --color-heading: #f8fafc;
+  --color-muted: #a1a1c2;
+  --color-border: #2c244d;
+  --color-primary-light: #2b1d54;
+  --color-accent-light: #3f182c;
+  color: #f8fafc;
+  background-color: #0d0a19;
 }
 
 html {

@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import toast from "react-hot-toast";
 
+import ThemeToggle from "../common/ThemeToggle";
 import { useAuth } from "../../hooks/useAuth";
 
 export default function Navbar() {
@@ -27,12 +28,12 @@ export default function Navbar() {
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
     `rounded-xl px-3.5 py-2 text-sm font-medium transition-all duration-200 ${
       isActive
-        ? "bg-primary-light font-semibold text-primary shadow-2xs"
+        ? "bg-primary-light font-semibold text-primary shadow-2xs dark:text-violet-300"
         : "text-muted hover:bg-primary-light/50 hover:text-heading"
     }`;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/80 bg-white/85 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-border/80 bg-white/85 backdrop-blur-md transition-colors dark:bg-[#130f24]/85">
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           to="/"
@@ -68,10 +69,12 @@ export default function Navbar() {
           )}
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-2.5 md:flex">
+          <ThemeToggle />
+
           {isAuthenticated && user ? (
             <>
-              <div className="flex items-center gap-2.5 rounded-xl border border-border bg-white px-3 py-1.5 shadow-2xs">
+              <div className="flex items-center gap-2.5 rounded-xl border border-border bg-white px-3 py-1.5 shadow-2xs dark:bg-[#1b1533]">
                 <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-primary to-accent text-xs font-bold text-white">
                   {user.name.charAt(0).toUpperCase()}
                 </div>
@@ -80,7 +83,7 @@ export default function Navbar() {
                     {user.name}
                   </p>
                   {user.role === "ADMIN" && (
-                    <p className="text-[10px] font-semibold tracking-wide text-primary uppercase">
+                    <p className="text-[10px] font-semibold tracking-wide text-primary uppercase dark:text-violet-300">
                       Admin
                     </p>
                   )}
@@ -90,7 +93,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-white px-3.5 py-2 text-sm font-semibold text-heading transition-all hover:border-rose-200 hover:bg-rose-50/70 hover:text-accent active:scale-[0.98]"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-white px-3.5 py-2 text-sm font-semibold text-heading transition-all hover:border-rose-200 hover:bg-rose-50/70 hover:text-accent active:scale-[0.98] dark:bg-[#1b1533] dark:hover:border-rose-500/40 dark:hover:bg-rose-950/40"
               >
                 <LogOut size={15} aria-hidden="true" />
                 Logout
@@ -115,19 +118,23 @@ export default function Navbar() {
           )}
         </div>
 
-        <button
-          type="button"
-          aria-label={isMenuOpen ? "Close navigation" : "Open navigation"}
-          aria-expanded={isMenuOpen}
-          onClick={() => setIsMenuOpen((prev) => !prev)}
-          className="rounded-lg p-2 text-heading transition-colors hover:bg-primary-light/50 md:hidden"
-        >
-          {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        <div className="flex items-center gap-2 md:hidden">
+          <ThemeToggle />
+
+          <button
+            type="button"
+            aria-label={isMenuOpen ? "Close navigation" : "Open navigation"}
+            aria-expanded={isMenuOpen}
+            onClick={() => setIsMenuOpen((prev) => !prev)}
+            className="rounded-lg p-2 text-heading transition-colors hover:bg-primary-light/50"
+          >
+            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
       </div>
 
       {isMenuOpen && (
-        <nav className="animate-slide-down space-y-2 border-t border-border bg-white px-6 py-5 md:hidden">
+        <nav className="animate-slide-down space-y-2 border-t border-border bg-white px-6 py-5 md:hidden dark:bg-[#130f24]">
           {isAuthenticated && user && (
             <div className="mb-3 flex items-center gap-3 rounded-xl border border-border bg-primary-light/30 p-3">
               <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-primary to-accent text-sm font-bold text-white">
@@ -164,7 +171,7 @@ export default function Navbar() {
             <Link
               to="/admin"
               onClick={() => setIsMenuOpen(false)}
-              className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-primary hover:bg-primary-light/60"
+              className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-primary hover:bg-primary-light/60 dark:text-violet-300"
             >
               <ShieldCheck size={16} aria-hidden="true" />
               Admin Panel
@@ -176,7 +183,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="flex w-full items-center justify-center gap-2 rounded-xl border border-border bg-white px-4 py-2.5 text-sm font-semibold text-heading hover:bg-rose-50 hover:text-accent"
+                className="flex w-full items-center justify-center gap-2 rounded-xl border border-border bg-white px-4 py-2.5 text-sm font-semibold text-heading hover:bg-rose-50 hover:text-accent dark:bg-[#1b1533]"
               >
                 <LogOut size={16} aria-hidden="true" />
                 Logout

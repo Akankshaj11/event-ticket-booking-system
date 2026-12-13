@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import toast from "react-hot-toast";
 
+import ThemeToggle from "../components/common/ThemeToggle";
 import { useAuth } from "../hooks/useAuth";
 
 const navigation = [
@@ -44,8 +45,8 @@ export default function AdminLayout() {
   };
 
   return (
-    <div className="min-h-screen bg-background md:flex">
-      <aside className="border-b border-border bg-white p-4 md:sticky md:top-0 md:flex md:h-screen md:w-64 md:shrink-0 md:flex-col md:justify-between md:border-b-0 md:border-r md:p-5">
+    <div className="min-h-screen bg-background transition-colors md:flex">
+      <aside className="border-b border-border bg-white p-4 transition-colors md:sticky md:top-0 md:flex md:h-screen md:w-64 md:shrink-0 md:flex-col md:justify-between md:border-b-0 md:border-r md:p-5 dark:bg-[#130f24]">
         <div>
           <div className="flex items-center justify-between md:mb-8">
             <Link to="/admin" className="group flex items-center gap-3">
@@ -54,19 +55,25 @@ export default function AdminLayout() {
               </div>
               <div>
                 <h2 className="font-bold text-heading">Evently</h2>
-                <p className="text-xs font-medium text-primary">Admin Studio</p>
+                <p className="text-xs font-medium text-primary dark:text-violet-300">
+                  Admin Studio
+                </p>
               </div>
             </Link>
 
-            <button
-              type="button"
-              aria-label={mobileOpen ? "Close admin menu" : "Open admin menu"}
-              aria-expanded={mobileOpen}
-              onClick={() => setMobileOpen((prev) => !prev)}
-              className="rounded-lg p-2 text-heading hover:bg-primary-light/50 md:hidden"
-            >
-              {mobileOpen ? <X size={22} /> : <Menu size={22} />}
-            </button>
+            <div className="flex items-center gap-2 md:hidden">
+              <ThemeToggle />
+
+              <button
+                type="button"
+                aria-label={mobileOpen ? "Close admin menu" : "Open admin menu"}
+                aria-expanded={mobileOpen}
+                onClick={() => setMobileOpen((prev) => !prev)}
+                className="rounded-lg p-2 text-heading hover:bg-primary-light/50"
+              >
+                {mobileOpen ? <X size={22} /> : <Menu size={22} />}
+              </button>
+            </div>
           </div>
 
           <nav
@@ -108,6 +115,10 @@ export default function AdminLayout() {
             mobileOpen ? "mt-4 block animate-fade-in" : "hidden"
           } space-y-2.5 border-t border-border pt-4 md:mt-8 md:block`}
         >
+          <div className="hidden md:block">
+            <ThemeToggle showLabel className="w-full justify-start" />
+          </div>
+
           {user && (
             <div className="flex items-center gap-2.5 rounded-xl bg-primary-light/40 px-3 py-2.5">
               <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-primary to-accent text-xs font-bold text-white">
@@ -133,7 +144,7 @@ export default function AdminLayout() {
           <button
             type="button"
             onClick={handleLogout}
-            className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-danger transition-colors hover:bg-rose-50"
+            className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-danger transition-colors hover:bg-rose-50 dark:hover:bg-rose-950/40"
           >
             <LogOut size={16} aria-hidden="true" />
             Sign Out
