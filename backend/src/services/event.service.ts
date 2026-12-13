@@ -56,18 +56,7 @@ export const createEvent = async (
 
 
 export const getUpcomingEvents = async () => {
-  const currentDate = new Date();
-
-  const events = await Event.find({
-    eventDate: {
-      $gt: currentDate,
-    },
-  }).sort({
-    eventDate: 1,
-    _id: 1,
-  });
-
-  return events.map(formatEvent);
+  return searchEvents({});
 };
 
 
