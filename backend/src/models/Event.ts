@@ -8,6 +8,7 @@ export interface IEvent {
   eventDate: Date;
   ticketPrice: number;
   seatsAvailable: number;
+  bookingVersion?: number;
   createdAt?: Date;
   updatedAt?: Date;
 }
@@ -67,6 +68,11 @@ const eventSchema = new Schema<IEvent>(
         validator: Number.isSafeInteger,
         message: "Available seats must be a whole number",
       },
+      bookingVersion: {
+  type: Number,
+  default: 0,
+  select: false,
+},
     },
   },
   {

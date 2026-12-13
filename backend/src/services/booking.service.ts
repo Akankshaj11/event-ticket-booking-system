@@ -72,7 +72,7 @@ export const bookTickets = async (
             },
           },
           {
-            new: true,
+            returnDocument: "after",
             session,
             runValidators: true,
           }

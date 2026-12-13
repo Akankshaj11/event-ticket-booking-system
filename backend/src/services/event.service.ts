@@ -12,6 +12,7 @@ import { rupeesToPaise } from "../utils/money";
 import { formatEvent } from "../utils/event.mapper";
 
 import { escapeRegex } from "../utils/escapeRegex";
+import Booking from "../models/Booking";
 
 export const createEvent = async (
   input: CreateEventInput
@@ -143,7 +144,7 @@ export const updateEvent = async (
       $set: updateData,
     },
     {
-      new: true,
+      returnDocument: "after",
       runValidators: true,
     }
   );
@@ -164,7 +165,7 @@ export const updateEvent = async (
 export const deleteEvent = async (
   eventId: string
 ) => {
-  // Step 1: Validate event ID
+  // Validate event ID
   if (!mongoose.isObjectIdOrHexString(eventId)) {
     throw new AppError(
       400,
@@ -172,25 +173,86 @@ export const deleteEvent = async (
     );
   }
 
-  // Step 2: Find and delete event
-  const deletedEvent = await Event.findByIdAndDelete(
-    eventId
-  );
+  // Start MongoDB session
+  const session = await mongoose.startSession();
 
-  // Step 3: Check whether event existed
-  if (!deletedEvent) {
-    throw new AppError(
-      404,
-      "Event not found"
+  try {
+    const result = await session.withTransaction(
+      async () => {
+        // Acquire transactional write on event
+        const event = await Event.findOneAndUpdate(
+          {
+            _id: eventId,
+          },
+          {
+            $inc: {
+              bookingVersion: 1,
+            },
+          },
+          {
+            returnDocument: "after",
+            session,
+          }
+        );
+
+        // Check whether event exists
+        if (!event) {
+          throw new AppError(
+            404,
+            "Event not found"
+          );
+        }
+
+        // Check existing booking history
+        const existingBooking = await Booking
+          .exists({
+            eventId,
+          })
+          .session(session);
+
+        // Prevent deletion if bookings exist
+        if (existingBooking) {
+          throw new AppError(
+            409,
+            "Cannot delete an event with existing booking records"
+          );
+        }
+
+        // Delete event within transaction
+        const deletedEvent =
+          await Event.findByIdAndDelete(
+            eventId,
+            {
+              session,
+            }
+          );
+
+        if (!deletedEvent) {
+          throw new AppError(
+            404,
+            "Event not found"
+          );
+        }
+
+        return {
+          id: deletedEvent._id.toString(),
+          eventCode: deletedEvent.eventCode,
+          name: deletedEvent.name,
+        };
+      }
     );
-  }
 
-  // Step 4: Return deleted event information
-  return {
-    id: deletedEvent._id.toString(),
-    eventCode: deletedEvent.eventCode,
-    name: deletedEvent.name,
-  };
+    if (!result) {
+      throw new Error(
+        "Event deletion transaction failed"
+      );
+    }
+
+    return result;
+
+  } finally {
+    await session.endSession();
+  }
 };
 
 

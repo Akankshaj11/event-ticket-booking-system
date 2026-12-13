@@ -6,6 +6,7 @@ import User from "../../src/models/User";
 import Event from "../../src/models/Event";
 
 import { hashPassword } from "../../src/utils/password";
+import Booking from "../../src/models/Booking";
 
 import {
   connectTestDatabase,
@@ -28,10 +29,13 @@ describe("DELETE /api/events/:id", () => {
   let eventId: string;
 
   beforeAll(async () => {
-    await connectTestDatabase();
-    await User.init();
-    await Event.init();
-  }, 60000);
+  await connectTestDatabase();
+
+  await User.init();
+  await Event.init();
+  await Booking.init();
+
+}, 60000);
 
   beforeEach(async () => {
     await clearTestDatabase();
