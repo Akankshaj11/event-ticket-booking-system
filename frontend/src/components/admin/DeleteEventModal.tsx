@@ -48,7 +48,7 @@ export default function DeleteEventModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="delete-event-title"
-        className="w-full max-w-md rounded-2xl border border-border bg-white p-6 shadow-2xl animate-scale-in"
+        className="w-full max-w-md rounded-2xl border border-border bg-white p-6 shadow-2xl animate-scale-in dark:bg-[#17122b]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4">

@@ -80,4 +80,29 @@ describe("Application routing", () => {
       screen.getByRole("heading", { name: "Page not found" })
     ).toBeInTheDocument();
   });
+
+  it("should render dark mode toggle on user dashboard", () => {
+    renderRoutes("/");
+
+    expect(
+      screen.getAllByRole("button", { name: /Switch to dark mode/i }).length
+    ).toBeGreaterThan(0);
+  });
+
+  it("should render dark mode toggle in admin dashboard for ADMIN users", () => {
+    renderRoutes("/admin", {
+      isAuthenticated: true,
+      token: "jwt-token",
+      user: {
+        id: "a1",
+        name: "Admin",
+        email: "admin@example.com",
+        role: "ADMIN",
+      },
+    });
+
+    expect(
+      screen.getAllByRole("button", { name: /Switch to dark mode/i }).length
+    ).toBeGreaterThan(0);
+  });
 });

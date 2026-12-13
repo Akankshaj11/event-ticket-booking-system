@@ -24,12 +24,12 @@ export default function BookingCard({
     !eventStarted;
 
   return (
-    <article className="animate-slide-up relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border/90 bg-white shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-primary/35 hover:shadow-xl hover:shadow-violet-900/10">
+    <article className="animate-slide-up relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border/90 bg-white shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-primary/35 hover:shadow-xl hover:shadow-violet-900/10 dark:bg-[#17122b] dark:hover:shadow-none">
       <div
         className={`h-1.5 w-full ${
           booking.status === "CONFIRMED"
             ? "bg-gradient-to-r from-primary via-violet-500 to-accent"
-            : "bg-slate-200"
+            : "bg-slate-200 dark:bg-[#2a224a]"
         }`}
       />
 
@@ -39,10 +39,10 @@ export default function BookingCard({
             <div className="flex flex-wrap items-center gap-2">
               {event && (
                 <>
-                  <span className="rounded-lg bg-primary-light px-2.5 py-1 text-xs font-semibold text-primary">
+                  <span className="rounded-lg bg-primary-light px-2.5 py-1 text-xs font-semibold text-primary dark:text-violet-300">
                     {event.category}
                   </span>
-                  <span className="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-[11px] font-medium text-muted">
+                  <span className="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-[11px] font-medium text-muted dark:bg-[#231c42]">
                     {event.eventCode}
                   </span>
                 </>

@@ -17,7 +17,7 @@ type FilterTab = "ALL" | "CONFIRMED" | "CANCELLED";
 
 function BookingSkeleton() {
   return (
-    <div className="rounded-2xl border border-border bg-white p-6 shadow-xs">
+    <div className="rounded-2xl border border-border bg-white p-6 shadow-xs dark:bg-[#17122b]">
       <div className="flex justify-between">
         <div className="h-6 w-28 rounded-lg animate-shimmer" />
         <div className="h-6 w-20 rounded-full animate-shimmer" />
@@ -129,7 +129,7 @@ export default function MyBookingsPage() {
                 className={`rounded-xl px-4 py-2 text-sm font-semibold transition-all active:scale-95 ${
                   activeTab === tab.key
                     ? "bg-gradient-to-r from-primary to-accent text-white shadow-sm"
-                    : "bg-white text-muted ring-1 ring-border hover:bg-primary-light/40 hover:text-heading"
+                    : "bg-white text-muted ring-1 ring-border hover:bg-primary-light/40 hover:text-heading dark:bg-[#17122b]"
                 }`}
               >
                 {tab.label}

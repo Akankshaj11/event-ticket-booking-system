@@ -119,7 +119,7 @@ export default function ManageEventsPage() {
             placeholder="Filter by name, code, venue, or category..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="w-full rounded-xl border border-border bg-white py-2.5 pr-4 pl-10 text-sm text-heading outline-none transition placeholder:text-slate-400 focus:border-primary focus:ring-2 focus:ring-primary/10"
+            className="w-full rounded-xl border border-border bg-white py-2.5 pr-4 pl-10 text-sm text-heading outline-none transition placeholder:text-slate-400 focus:border-primary focus:ring-2 focus:ring-primary/10 dark:bg-[#17122b] dark:placeholder:text-slate-500"
           />
         </div>
       )}

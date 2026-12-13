@@ -176,7 +176,7 @@ export default function EventForm(props: EventFormProps) {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-2xl border border-border bg-white p-6 shadow-xs sm:p-8"
+      className="rounded-2xl border border-border bg-white p-6 shadow-xs sm:p-8 dark:bg-[#17122b]"
     >
       {apiError && (
         <div className="mb-6">
@@ -278,7 +278,7 @@ export default function EventForm(props: EventFormProps) {
             }}
           />
         ) : (
-          <div className="flex flex-col justify-center rounded-xl border border-border bg-slate-50 px-4 py-3 text-xs text-muted">
+          <div className="flex flex-col justify-center rounded-xl border border-border bg-slate-50 px-4 py-3 text-xs text-muted dark:bg-[#120e22]">
             <span className="font-semibold text-heading">
               Current Seats: {initial?.seatsAvailable}
             </span>
@@ -293,7 +293,7 @@ export default function EventForm(props: EventFormProps) {
       <div className="mt-8 flex flex-col-reverse gap-3 border-t border-border pt-6 sm:flex-row sm:justify-end">
         <Link
           to="/admin/events"
-          className="inline-flex items-center justify-center rounded-xl border border-border bg-white px-5 py-3 text-sm font-semibold text-heading transition-colors hover:bg-slate-50"
+          className="inline-flex items-center justify-center rounded-xl border border-border bg-white px-5 py-3 text-sm font-semibold text-heading transition-colors hover:bg-slate-50 dark:bg-[#1f1838] dark:hover:bg-[#2a214a]"
         >
           Cancel
         </Link>

@@ -85,7 +85,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="animate-slide-up rounded-2xl border border-border/80 bg-white/95 p-6 shadow-lg shadow-slate-200/50 backdrop-blur sm:p-8">
+    <div className="animate-slide-up rounded-2xl border border-border/80 bg-white/95 p-6 shadow-lg shadow-slate-200/50 backdrop-blur sm:p-8 dark:bg-[#17122b]/95 dark:shadow-none">
       <div className="mb-6">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-primary-light px-3 py-1 text-xs font-semibold text-primary">
           <Sparkles size={13} aria-hidden="true" />

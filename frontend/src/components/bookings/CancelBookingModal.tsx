@@ -49,12 +49,12 @@ export default function CancelBookingModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="cancel-booking-title"
-        className="w-full max-w-md rounded-2xl border border-border bg-white p-6 shadow-2xl animate-scale-in"
+        className="w-full max-w-md rounded-2xl border border-border bg-white p-6 shadow-2xl animate-scale-in dark:bg-[#17122b]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="rounded-xl bg-red-50 p-2.5 text-danger">
+            <div className="rounded-xl bg-red-50 p-2.5 text-danger dark:bg-rose-950/60 dark:text-rose-300">
               <AlertTriangle size={22} aria-hidden="true" />
             </div>
             <h2
@@ -70,7 +70,7 @@ export default function CancelBookingModal({
             aria-label="Close cancellation dialog"
             disabled={isSubmitting}
             onClick={onClose}
-            className="rounded-lg p-1.5 text-muted transition-colors hover:bg-slate-100 hover:text-heading"
+            className="rounded-lg p-1.5 text-muted transition-colors hover:bg-slate-100 hover:text-heading dark:hover:bg-[#231c42]"
           >
             <X size={20} aria-hidden="true" />
           </button>
@@ -88,7 +88,7 @@ export default function CancelBookingModal({
           back to availability and cannot be undone.
         </p>
 
-        <div className="mt-4 rounded-xl border border-border bg-slate-50 px-4 py-3 text-sm">
+        <div className="mt-4 rounded-xl border border-border bg-slate-50 px-4 py-3 text-sm dark:bg-[#120e22]">
           <div className="flex items-center justify-between">
             <span className="text-muted">Booking Value</span>
             <span className="font-bold text-heading">

@@ -20,11 +20,11 @@ export default function EventTable({
   return (
     <div className="space-y-4">
       {/* Desktop Table */}
-      <div className="hidden overflow-hidden rounded-2xl border border-border bg-white shadow-xs md:block">
+      <div className="hidden overflow-hidden rounded-2xl border border-border bg-white shadow-xs md:block dark:bg-[#17122b]">
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-left text-sm">
             <thead>
-              <tr className="border-b border-border bg-slate-50/80 text-xs font-semibold tracking-wide text-muted uppercase">
+              <tr className="border-b border-border bg-slate-50/80 text-xs font-semibold tracking-wide text-muted uppercase dark:bg-[#120e22]">
                 <th className="px-5 py-3.5">Event</th>
                 <th className="px-5 py-3.5">Category</th>
                 <th className="px-5 py-3.5">Date & Venue</th>
@@ -41,17 +41,17 @@ export default function EventTable({
                 return (
                   <tr
                     key={event.id}
-                    className="transition-colors hover:bg-slate-50/60"
+                    className="transition-colors hover:bg-slate-50/60 dark:hover:bg-[#20193a]"
                   >
                     <td className="px-5 py-4">
                       <p className="font-semibold text-heading">{event.name}</p>
-                      <span className="mt-1 inline-block rounded-md bg-slate-100 px-2 py-0.5 font-mono text-[11px] font-medium text-muted">
+                      <span className="mt-1 inline-block rounded-md bg-slate-100 px-2 py-0.5 font-mono text-[11px] font-medium text-muted dark:bg-[#231c42]">
                         {event.eventCode}
                       </span>
                     </td>
 
                     <td className="px-5 py-4">
-                      <span className="rounded-lg bg-primary-light px-2.5 py-1 text-xs font-semibold text-primary">
+                      <span className="rounded-lg bg-primary-light px-2.5 py-1 text-xs font-semibold text-primary dark:text-violet-300">
                         {event.category}
                       </span>
                     </td>
@@ -88,7 +88,7 @@ export default function EventTable({
                         <button
                           type="button"
                           onClick={() => onEdit(event)}
-                          className="inline-flex items-center gap-1 rounded-lg border border-border bg-white px-2.5 py-1.5 text-xs font-semibold text-heading transition-colors hover:bg-slate-50"
+                          className="inline-flex items-center gap-1 rounded-lg border border-border bg-white px-2.5 py-1.5 text-xs font-semibold text-heading transition-colors hover:bg-slate-50 dark:bg-[#1f1838] dark:hover:bg-[#2a214a]"
                         >
                           <Edit3 size={14} aria-hidden="true" />
                           Edit
@@ -97,7 +97,7 @@ export default function EventTable({
                         <button
                           type="button"
                           onClick={() => onAddSeats(event)}
-                          className="inline-flex items-center gap-1 rounded-lg border border-primary/20 bg-primary-light px-2.5 py-1.5 text-xs font-semibold text-primary transition-colors hover:bg-indigo-100"
+                          className="inline-flex items-center gap-1 rounded-lg border border-primary/20 bg-primary-light px-2.5 py-1.5 text-xs font-semibold text-primary transition-colors hover:bg-indigo-100 dark:text-violet-300 dark:hover:bg-[#37256b]"
                         >
                           <PlusCircle size={14} aria-hidden="true" />
                           Add Seats
@@ -106,7 +106,7 @@ export default function EventTable({
                         <button
                           type="button"
                           onClick={() => onDelete(event)}
-                          className="inline-flex items-center gap-1 rounded-lg border border-red-200 bg-red-50 px-2.5 py-1.5 text-xs font-semibold text-danger transition-colors hover:bg-red-100"
+                          className="inline-flex items-center gap-1 rounded-lg border border-red-200 bg-red-50 px-2.5 py-1.5 text-xs font-semibold text-danger transition-colors hover:bg-red-100 dark:border-rose-900/60 dark:bg-rose-950/50 dark:text-rose-300 dark:hover:bg-rose-900/50"
                         >
                           <Trash2 size={14} aria-hidden="true" />
                           Delete
@@ -129,7 +129,7 @@ export default function EventTable({
           return (
             <article
               key={event.id}
-              className="rounded-2xl border border-border bg-white p-5 shadow-xs"
+              className="rounded-2xl border border-border bg-white p-5 shadow-xs dark:bg-[#17122b]"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">

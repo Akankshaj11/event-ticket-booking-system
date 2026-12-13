@@ -74,7 +74,7 @@ export default function AddSeatsModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="add-seats-title"
-        className="w-full max-w-md rounded-2xl border border-border bg-white p-6 shadow-2xl animate-scale-in"
+        className="w-full max-w-md rounded-2xl border border-border bg-white p-6 shadow-2xl animate-scale-in dark:bg-[#17122b]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4">
@@ -105,7 +105,7 @@ export default function AddSeatsModal({
         </div>
 
         <form onSubmit={handleSubmit} className="mt-5 space-y-4">
-          <div className="flex items-center justify-between rounded-xl border border-border bg-slate-50 px-4 py-3 text-sm">
+          <div className="flex items-center justify-between rounded-xl border border-border bg-slate-50 px-4 py-3 text-sm dark:bg-[#120e22]">
             <span className="text-muted">Current available seats</span>
             <span className="font-bold text-heading">
               {event.seatsAvailable}

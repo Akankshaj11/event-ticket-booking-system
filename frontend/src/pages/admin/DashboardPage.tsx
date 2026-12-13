@@ -132,7 +132,7 @@ export default function DashboardPage() {
           </div>
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-            <section className="rounded-2xl border border-border/90 bg-white p-6 shadow-xs lg:col-span-2">
+            <section className="rounded-2xl border border-border/90 bg-white p-6 shadow-xs lg:col-span-2 dark:bg-[#17122b]">
               <div className="flex items-center justify-between gap-4">
                 <div>
                   <h2 className="text-lg font-bold text-heading">
@@ -220,7 +220,7 @@ export default function DashboardPage() {
             </section>
 
             {/* Category Breakdown */}
-            <section className="rounded-2xl border border-border/90 bg-white p-6 shadow-xs">
+            <section className="rounded-2xl border border-border/90 bg-white p-6 shadow-xs dark:bg-[#17122b]">
               <h2 className="text-lg font-bold text-heading">Category Mix</h2>
               <p className="mt-0.5 text-xs text-muted">
                 Distribution of upcoming events
@@ -242,7 +242,7 @@ export default function DashboardPage() {
                           {cat.count} ({cat.percent}%)
                         </span>
                       </div>
-                      <div className="h-2 overflow-hidden rounded-full bg-slate-100">
+                      <div className="h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-[#231c42]">
                         <div
                           className="h-full rounded-full bg-gradient-to-r from-primary to-accent transition-all duration-500"
                           style={{ width: `${cat.percent}%` }}

@@ -38,7 +38,7 @@ export default function UnauthorizedPage() {
 
           <Link
             to="/my-bookings"
-            className="inline-flex items-center gap-2 rounded-xl border border-border bg-white px-5 py-3 text-sm font-semibold text-heading transition-colors hover:bg-slate-50"
+            className="inline-flex items-center gap-2 rounded-xl border border-border bg-white px-5 py-3 text-sm font-semibold text-heading transition-colors hover:bg-slate-50 dark:bg-[#17122b] dark:hover:bg-[#221a3e]"
           >
             <ArrowLeft size={16} aria-hidden="true" />
             My Bookings

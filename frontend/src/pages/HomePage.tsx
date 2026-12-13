@@ -84,7 +84,7 @@ function GuestLandingView() {
       <section className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
           <div className="animate-slide-up text-center lg:col-span-7 lg:text-left">
-            <div className="mx-auto mb-6 flex w-fit items-center gap-2 rounded-full border border-violet-200 bg-white/95 px-4 py-1.5 text-sm font-semibold text-primary shadow-xs backdrop-blur lg:mx-0">
+            <div className="mx-auto mb-6 flex w-fit items-center gap-2 rounded-full border border-violet-200 bg-white/95 px-4 py-1.5 text-sm font-semibold text-primary shadow-xs backdrop-blur lg:mx-0 dark:border-violet-800/60 dark:bg-[#17122b]/95 dark:text-violet-300">
               <Sparkles size={15} className="text-accent" aria-hidden="true" />
               Discover. Book. Experience.
             </div>
@@ -114,7 +114,7 @@ function GuestLandingView() {
 
               <Link
                 to="/login"
-                className="inline-flex items-center gap-2 rounded-xl border border-border bg-white px-6 py-3.5 text-sm font-semibold text-heading transition-all duration-200 hover:border-violet-300 hover:bg-primary-light/30 active:scale-[0.98]"
+                className="inline-flex items-center gap-2 rounded-xl border border-border bg-white px-6 py-3.5 text-sm font-semibold text-heading transition-all duration-200 hover:border-violet-300 hover:bg-primary-light/30 active:scale-[0.98] dark:bg-[#17122b] dark:hover:border-violet-500/50 dark:hover:bg-[#231b42]"
               >
                 Sign In
               </Link>
@@ -197,7 +197,7 @@ function GuestLandingView() {
               <div
                 key={feature.title}
                 style={{ animationDelay: `${120 + idx * 70}ms` }}
-                className="animate-slide-up rounded-2xl border border-border/90 bg-white/95 p-6 shadow-xs backdrop-blur transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/30 hover:shadow-lg"
+                className="animate-slide-up rounded-2xl border border-border/90 bg-white/95 p-6 shadow-xs backdrop-blur transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/30 hover:shadow-lg dark:bg-[#17122b]/95 dark:hover:shadow-none"
               >
                 <div
                   className={`mb-4 inline-flex rounded-xl p-3 ${feature.accent}`}
@@ -280,7 +280,7 @@ function BookTicketsModal({ event, onClose, onSuccess }: BookingModalProps) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="booking-modal-title"
-        className="w-full max-w-md overflow-hidden rounded-2xl border border-border bg-white shadow-2xl animate-scale-in"
+        className="w-full max-w-md overflow-hidden rounded-2xl border border-border bg-white shadow-2xl animate-scale-in dark:bg-[#17122b]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="bg-gradient-to-r from-spotlight via-[#231747] to-[#3a1345] p-6 text-white">
@@ -342,7 +342,7 @@ function BookTicketsModal({ event, onClose, onSuccess }: BookingModalProps) {
                     aria-label="Decrease tickets"
                     disabled={tickets <= 1 || isSubmitting}
                     onClick={() => setTickets((prev) => Math.max(1, prev - 1))}
-                    className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-white text-heading transition-all hover:bg-primary-light/50 active:scale-95 disabled:opacity-40"
+                    className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-white text-heading transition-all hover:bg-primary-light/50 active:scale-95 disabled:opacity-40 dark:bg-[#221a3d]"
                   >
                     <Minus size={16} aria-hidden="true" />
                   </button>
@@ -361,7 +361,7 @@ function BookTicketsModal({ event, onClose, onSuccess }: BookingModalProps) {
                     onClick={() =>
                       setTickets((prev) => Math.min(maxSeats, prev + 1))
                     }
-                    className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-white text-heading transition-all hover:bg-primary-light/50 active:scale-95 disabled:opacity-40"
+                    className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-white text-heading transition-all hover:bg-primary-light/50 active:scale-95 disabled:opacity-40 dark:bg-[#221a3d]"
                   >
                     <Plus size={16} aria-hidden="true" />
                   </button>
@@ -379,7 +379,7 @@ function BookTicketsModal({ event, onClose, onSuccess }: BookingModalProps) {
                       className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-all active:scale-95 ${
                         tickets === qty
                           ? "bg-primary text-white shadow-xs"
-                          : "bg-white text-muted ring-1 ring-border hover:text-primary"
+                          : "bg-white text-muted ring-1 ring-border hover:text-primary dark:bg-[#221a3d] dark:hover:text-violet-300"
                       }`}
                     >
                       {qty} {qty === 1 ? "seat" : "seats"}
@@ -429,7 +429,7 @@ function BookTicketsModal({ event, onClose, onSuccess }: BookingModalProps) {
 
 function EventCardSkeleton() {
   return (
-    <div className="rounded-2xl border border-border bg-white p-6 shadow-xs">
+    <div className="rounded-2xl border border-border bg-white p-6 shadow-xs dark:bg-[#17122b]">
       <div className="flex items-center justify-between">
         <div className="h-6 w-24 rounded-lg animate-shimmer" />
         <div className="h-6 w-20 rounded-full animate-shimmer" />
@@ -731,7 +731,7 @@ export default function HomePage() {
               placeholder="Search events by name, venue, category, or code..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full rounded-2xl border border-border bg-white py-3.5 pr-11 pl-11 text-sm text-heading shadow-2xs outline-none transition-all placeholder:text-slate-400 focus:border-primary focus:ring-3 focus:ring-primary/15"
+              className="w-full rounded-2xl border border-border bg-white py-3.5 pr-11 pl-11 text-sm text-heading shadow-2xs outline-none transition-all placeholder:text-slate-400 focus:border-primary focus:ring-3 focus:ring-primary/15 dark:bg-[#17122b] dark:placeholder:text-slate-500"
             />
             {searchQuery && (
               <button
@@ -757,7 +757,7 @@ export default function HomePage() {
                 aria-label="Sort events"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as SortOption)}
-                className="w-full appearance-none rounded-2xl border border-border bg-white py-3.5 pr-8 pl-9 text-sm font-medium text-heading shadow-2xs outline-none transition focus:border-primary focus:ring-3 focus:ring-primary/15 sm:w-auto"
+                className="w-full appearance-none rounded-2xl border border-border bg-white py-3.5 pr-8 pl-9 text-sm font-medium text-heading shadow-2xs outline-none transition focus:border-primary focus:ring-3 focus:ring-primary/15 sm:w-auto dark:bg-[#17122b]"
               >
                 <option value="DATE_ASC">Soonest First</option>
                 <option value="PRICE_ASC">Price: Low to High</option>
@@ -773,8 +773,8 @@ export default function HomePage() {
                 onClick={() => setIsFiltersOpen((prev) => !prev)}
                 className={`inline-flex items-center gap-2 rounded-2xl border px-4 py-3.5 text-sm font-semibold shadow-2xs transition-all active:scale-[0.98] ${
                   isFiltersOpen || activeFilterCount > 0
-                    ? "border-primary bg-primary-light text-primary"
-                    : "border-border bg-white text-heading hover:border-violet-200 hover:bg-slate-50"
+                    ? "border-primary bg-primary-light text-primary dark:text-violet-300"
+                    : "border-border bg-white text-heading hover:border-violet-200 hover:bg-slate-50 dark:bg-[#17122b] dark:hover:bg-[#221a3e]"
                 }`}
               >
                 <SlidersHorizontal size={16} aria-hidden="true" />
@@ -790,7 +790,7 @@ export default function HomePage() {
                 <div
                   role="region"
                   aria-label="Event filters"
-                  className="animate-slide-down absolute right-0 z-30 mt-2 w-[calc(100vw-2rem)] max-w-sm rounded-2xl border border-border bg-white p-5 shadow-2xl sm:w-96"
+                  className="animate-slide-down absolute right-0 z-30 mt-2 w-[calc(100vw-2rem)] max-w-sm rounded-2xl border border-border bg-white p-5 shadow-2xl sm:w-96 dark:bg-[#17122b]"
                 >
                   <div className="flex items-center justify-between border-b border-border pb-3">
                     <h2 className="text-sm font-bold text-heading">
@@ -836,7 +836,7 @@ export default function HomePage() {
                           className={`rounded-xl px-3 py-1.5 text-xs font-semibold transition-all active:scale-95 ${
                             pricePreset === opt.id
                               ? "bg-primary text-white shadow-xs"
-                              : "bg-slate-100 text-heading hover:bg-primary-light/60 hover:text-primary"
+                              : "bg-slate-100 text-heading hover:bg-primary-light/60 hover:text-primary dark:bg-[#221a3e] dark:hover:text-violet-300"
                           }`}
                         >
                           {opt.label}
@@ -889,7 +889,7 @@ export default function HomePage() {
                           className={`rounded-xl px-3 py-1.5 text-xs font-semibold transition-all active:scale-95 ${
                             datePreset === opt.id
                               ? "bg-primary text-white shadow-xs"
-                              : "bg-slate-100 text-heading hover:bg-primary-light/60 hover:text-primary"
+                              : "bg-slate-100 text-heading hover:bg-primary-light/60 hover:text-primary dark:bg-[#221a3e] dark:hover:text-violet-300"
                           }`}
                         >
                           {opt.label}
@@ -955,8 +955,8 @@ export default function HomePage() {
               onClick={() => setSelectedCategory("ALL")}
               className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all active:scale-95 ${
                 selectedCategory === "ALL"
-                  ? "bg-spotlight text-white shadow-xs"
-                  : "border border-border bg-white text-muted hover:border-violet-300 hover:text-heading"
+                  ? "bg-spotlight text-white shadow-xs dark:bg-primary"
+                  : "border border-border bg-white text-muted hover:border-violet-300 hover:text-heading dark:bg-[#17122b]"
               }`}
             >
               All Events
@@ -972,7 +972,7 @@ export default function HomePage() {
                 className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all active:scale-95 ${
                   selectedCategory === cat
                     ? "bg-gradient-to-r from-primary to-accent text-white shadow-xs"
-                    : "border border-border bg-white text-muted hover:border-primary/40 hover:text-primary"
+                    : "border border-border bg-white text-muted hover:border-primary/40 hover:text-primary dark:bg-[#17122b] dark:hover:text-violet-300"
                 }`}
               >
                 {cat}
@@ -1113,13 +1113,13 @@ export default function HomePage() {
                 <article
                   key={event.id}
                   style={{ animationDelay: `${Math.min(idx, 8) * 45}ms` }}
-                  className="group animate-slide-up relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border/90 bg-white shadow-xs transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/35 hover:shadow-xl hover:shadow-violet-900/10"
+                  className="group animate-slide-up relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border/90 bg-white shadow-xs transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/35 hover:shadow-xl hover:shadow-violet-900/10 dark:bg-[#17122b] dark:hover:shadow-none"
                 >
                   {/* Top Stage Ribbon */}
                   <div
                     className={`h-1.5 w-full ${
                       isSoldOut
-                        ? "bg-slate-200"
+                        ? "bg-slate-200 dark:bg-[#2a224a]"
                         : "bg-gradient-to-r from-primary via-violet-500 to-accent"
                     }`}
                   />
@@ -1128,10 +1128,10 @@ export default function HomePage() {
                     <div>
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="rounded-lg bg-primary-light px-2.5 py-1 text-xs font-semibold text-primary">
+                          <span className="rounded-lg bg-primary-light px-2.5 py-1 text-xs font-semibold text-primary dark:text-violet-300">
                             {event.category}
                           </span>
-                          <span className="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-[11px] font-medium text-muted">
+                          <span className="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-[11px] font-medium text-muted dark:bg-[#231c42]">
                             {event.eventCode}
                           </span>
                         </div>
@@ -1139,10 +1139,10 @@ export default function HomePage() {
                         <span
                           className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${
                             isSoldOut
-                              ? "bg-rose-50 text-danger"
+                              ? "bg-rose-50 text-danger dark:bg-rose-950/60 dark:text-rose-300"
                               : isLowSeats
-                                ? "bg-amber-50 text-warning"
-                                : "bg-emerald-50 text-success"
+                                ? "bg-amber-50 text-warning dark:bg-amber-950/60 dark:text-amber-300"
+                                : "bg-emerald-50 text-success dark:bg-emerald-950/60 dark:text-emerald-300"
                           }`}
                         >
                           <span

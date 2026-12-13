@@ -5,40 +5,16 @@ interface EmptyStateProps {
   description: string;
 }
 
-export default function EmptyState({
-  title,
-  description,
-}: EmptyStateProps) {
-
+export default function EmptyState({ title, description }: EmptyStateProps) {
   return (
-    <div className="
-      flex flex-col items-center
-      justify-center rounded-2xl
-      border border-dashed border-border
-      bg-white px-6 py-16 text-center
-    ">
-
-      <div className="
-        mb-5 rounded-full
-        bg-primary-light p-4
-      ">
-
-        <CalendarDays
-          size={32}
-          className="text-primary"
-        />
-
+    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-white px-6 py-16 text-center dark:bg-[#17122b]">
+      <div className="mb-5 rounded-full bg-primary-light p-4">
+        <CalendarDays size={32} className="text-primary dark:text-violet-300" />
       </div>
 
-      <h2 className="text-lg font-semibold">
-        {title}
-      </h2>
+      <h2 className="text-lg font-semibold text-heading">{title}</h2>
 
-      <p className="mt-2 max-w-md text-sm text-muted">
-        {description}
-      </p>
-
+      <p className="mt-2 max-w-md text-sm text-muted">{description}</p>
     </div>
   );
-
 }
