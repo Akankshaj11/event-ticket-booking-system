@@ -54,6 +54,16 @@ const mockEvents: Event[] = [
     ticketPrice: 799,
     seatsAvailable: 0,
   },
+  {
+    id: "evt-3",
+    eventCode: "FREE-101",
+    name: "Community Design Meetup",
+    venue: "Pune Studio Hub",
+    category: "Design",
+    eventDate: futureDate,
+    ticketPrice: 0,
+    seatsAvailable: 40,
+  },
 ];
 
 const createAuthValue = (
@@ -79,6 +89,17 @@ const renderHomePage = (authOverrides: Partial<AuthContextType> = {}) =>
     </AuthContext.Provider>
   );
 
+const authedState: Partial<AuthContextType> = {
+  isAuthenticated: true,
+  token: "jwt-token",
+  user: {
+    id: "u1",
+    name: "Priya",
+    email: "priya@example.com",
+    role: "USER",
+  },
+};
+
 describe("HomePage", () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -95,19 +116,10 @@ describe("HomePage", () => {
     expect(eventService.getUpcomingEvents).not.toHaveBeenCalled();
   });
 
-  it("loads and displays upcoming events for authenticated users", async () => {
+  it("loads and displays upcoming events with a single unified search field", async () => {
     vi.mocked(eventService.getUpcomingEvents).mockResolvedValue(mockEvents);
 
-    renderHomePage({
-      isAuthenticated: true,
-      token: "jwt-token",
-      user: {
-        id: "u1",
-        name: "Priya",
-        email: "priya@example.com",
-        role: "USER",
-      },
-    });
+    renderHomePage(authedState);
 
     await waitFor(() => {
       expect(screen.getByText("React India Summit")).toBeInTheDocument();
@@ -117,42 +129,66 @@ describe("HomePage", () => {
     expect(screen.getByText("₹1,499.00")).toBeInTheDocument();
     expect(screen.getByText("25 seats left")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Sold Out" })).toBeDisabled();
+
+    // Only one unified search input should be visible (not separate name/venue/category inputs)
+    expect(
+      screen.getByRole("searchbox", { name: /Search events/i })
+    ).toBeInTheDocument();
+    expect(screen.queryByPlaceholderText("Filter by venue...")).not.toBeInTheDocument();
   });
 
-  it("searches events when search form is submitted", async () => {
+  it("filters events by name, venue, category, or code using the single search box", async () => {
     const user = userEvent.setup();
     vi.mocked(eventService.getUpcomingEvents).mockResolvedValue(mockEvents);
-    vi.mocked(eventService.searchEvents).mockResolvedValue([mockEvents[0]]);
 
-    renderHomePage({
-      isAuthenticated: true,
-      token: "jwt-token",
-      user: {
-        id: "u1",
-        name: "Priya",
-        email: "priya@example.com",
-        role: "USER",
-      },
-    });
+    renderHomePage(authedState);
 
     await waitFor(() => {
       expect(screen.getByText("React India Summit")).toBeInTheDocument();
     });
 
-    await user.type(
-      screen.getByPlaceholderText("Search by event name..."),
-      "React"
-    );
-    await user.click(screen.getByRole("button", { name: "Search" }));
-
-    await waitFor(() => {
-      expect(eventService.searchEvents).toHaveBeenCalledWith({
-        name: "React",
-      });
+    const searchInput = screen.getByRole("searchbox", {
+      name: /Search events/i,
     });
 
-    expect(screen.getByText("React India Summit")).toBeInTheDocument();
+    // Search by venue
+    await user.type(searchInput, "Mumbai");
+    expect(screen.getByText("Indie Acoustic Night")).toBeInTheDocument();
+    expect(screen.queryByText("React India Summit")).not.toBeInTheDocument();
+
+    // Clear and search by event code
+    await user.clear(searchInput);
+    await user.type(searchInput, "FREE-101");
+    expect(screen.getByText("Community Design Meetup")).toBeInTheDocument();
     expect(screen.queryByText("Indie Acoustic Night")).not.toBeInTheDocument();
+  });
+
+  it("supports convenient category pills and popover price/availability filters", async () => {
+    const user = userEvent.setup();
+    vi.mocked(eventService.getUpcomingEvents).mockResolvedValue(mockEvents);
+
+    renderHomePage(authedState);
+
+    await waitFor(() => {
+      expect(screen.getByText("React India Summit")).toBeInTheDocument();
+    });
+
+    // Click category pill
+    await user.click(screen.getByRole("button", { name: "Music" }));
+    expect(screen.getByText("Indie Acoustic Night")).toBeInTheDocument();
+    expect(screen.queryByText("React India Summit")).not.toBeInTheDocument();
+
+    // Reset back to All Events
+    await user.click(screen.getByRole("button", { name: "All Events" }));
+    expect(screen.getByText("React India Summit")).toBeInTheDocument();
+
+    // Open convenient Filters popover and choose Free preset
+    await user.click(screen.getByRole("button", { name: /Filters/i }));
+    const popover = screen.getByRole("region", { name: /Event filters/i });
+
+    await user.click(within(popover).getByRole("button", { name: "Free" }));
+    expect(screen.getByText("Community Design Meetup")).toBeInTheDocument();
+    expect(screen.queryByText("React India Summit")).not.toBeInTheDocument();
   });
 
   it("opens booking modal, calculates total price, books tickets, and updates remaining seats", async () => {
@@ -169,22 +205,14 @@ describe("HomePage", () => {
       remainingSeats: 23,
     });
 
-    renderHomePage({
-      isAuthenticated: true,
-      token: "jwt-token",
-      user: {
-        id: "u1",
-        name: "Priya",
-        email: "priya@example.com",
-        role: "USER",
-      },
-    });
+    renderHomePage(authedState);
 
     await waitFor(() => {
       expect(screen.getByText("React India Summit")).toBeInTheDocument();
     });
 
-    await user.click(screen.getByRole("button", { name: "Book Tickets" }));
+    const bookButtons = screen.getAllByRole("button", { name: "Book Tickets" });
+    await user.click(bookButtons[0]);
 
     const dialog = screen.getByRole("dialog");
     expect(dialog).toBeInTheDocument();

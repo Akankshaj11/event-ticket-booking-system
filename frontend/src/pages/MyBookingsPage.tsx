@@ -8,12 +8,29 @@ import CancelBookingModal from "../components/bookings/CancelBookingModal";
 import Button from "../components/common/Button";
 import EmptyState from "../components/common/EmptyState";
 import ErrorMessage from "../components/common/ErrorMessage";
-import LoadingSpinner from "../components/common/LoadingSpinner";
 import { useBookings } from "../hooks/useBookings";
 import type { BookingWithEvent } from "../types/booking.types";
+import { formatCurrency } from "../utils/formatCurrency";
 import { getErrorMessage } from "../utils/getErrorMessage";
 
 type FilterTab = "ALL" | "CONFIRMED" | "CANCELLED";
+
+function BookingSkeleton() {
+  return (
+    <div className="rounded-2xl border border-border bg-white p-6 shadow-xs">
+      <div className="flex justify-between">
+        <div className="h-6 w-28 rounded-lg animate-shimmer" />
+        <div className="h-6 w-20 rounded-full animate-shimmer" />
+      </div>
+      <div className="mt-4 h-6 w-2/3 rounded animate-shimmer" />
+      <div className="mt-4 space-y-2">
+        <div className="h-4 w-1/2 rounded animate-shimmer" />
+        <div className="h-4 w-1/3 rounded animate-shimmer" />
+      </div>
+      <div className="mt-5 h-16 rounded-xl animate-shimmer" />
+    </div>
+  );
+}
 
 export default function MyBookingsPage() {
   const {
@@ -35,12 +52,18 @@ export default function MyBookingsPage() {
   }, [fetchBookings]);
 
   const counts = useMemo(() => {
-    const confirmed = bookings.filter((b) => b.status === "CONFIRMED").length;
+    const confirmedList = bookings.filter((b) => b.status === "CONFIRMED");
     const cancelled = bookings.filter((b) => b.status === "CANCELLED").length;
+    const confirmedSpend = confirmedList.reduce(
+      (sum, item) => sum + item.totalPrice,
+      0
+    );
+
     return {
       all: bookings.length,
-      confirmed,
+      confirmed: confirmedList.length,
       cancelled,
+      confirmedSpend,
     };
   }, [bookings]);
 
@@ -64,19 +87,19 @@ export default function MyBookingsPage() {
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
-      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <div className="animate-slide-up flex flex-col justify-between gap-4 rounded-3xl border border-border/80 bg-gradient-to-br from-white via-white to-primary-light/40 p-6 shadow-xs sm:flex-row sm:items-center sm:p-8">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-heading">
+          <h1 className="text-3xl font-extrabold tracking-tight text-heading">
             My Bookings
           </h1>
           <p className="mt-1.5 text-sm text-muted">
-            Track your confirmed tickets, past reservations, and cancellations.
+            Track your confirmed tickets, event passes, and cancellations.
           </p>
         </div>
 
         <Link
           to="/"
-          className="inline-flex w-fit items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-primary-dark"
+          className="inline-flex w-fit items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-primary-dark"
         >
           <Ticket size={16} aria-hidden="true" />
           Explore Events
@@ -85,33 +108,48 @@ export default function MyBookingsPage() {
 
       {/* Summary & Filter Tabs */}
       {!isLoading && !error && bookings.length > 0 && (
-        <div className="mt-7 flex flex-wrap items-center gap-2 border-b border-border pb-4">
-          {(
-            [
-              { key: "ALL", label: `All (${counts.all})` },
-              { key: "CONFIRMED", label: `Confirmed (${counts.confirmed})` },
-              { key: "CANCELLED", label: `Cancelled (${counts.cancelled})` },
-            ] as const
-          ).map((tab) => (
-            <button
-              key={tab.key}
-              type="button"
-              onClick={() => setActiveTab(tab.key)}
-              className={`rounded-xl px-4 py-2 text-sm font-semibold transition-colors ${
-                activeTab === tab.key
-                  ? "bg-primary text-white shadow-2xs"
-                  : "bg-white text-muted ring-1 ring-border hover:bg-slate-50 hover:text-heading"
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
+        <div className="mt-6 flex flex-col justify-between gap-4 border-b border-border pb-4 sm:flex-row sm:items-center">
+          <div className="flex flex-wrap items-center gap-2">
+            {(
+              [
+                { key: "ALL", label: `All (${counts.all})` },
+                { key: "CONFIRMED", label: `Confirmed (${counts.confirmed})` },
+                { key: "CANCELLED", label: `Cancelled (${counts.cancelled})` },
+              ] as const
+            ).map((tab) => (
+              <button
+                key={tab.key}
+                type="button"
+                onClick={() => setActiveTab(tab.key)}
+                className={`rounded-xl px-4 py-2 text-sm font-semibold transition-all ${
+                  activeTab === tab.key
+                    ? "bg-primary text-white shadow-xs"
+                    : "bg-white text-muted ring-1 ring-border hover:bg-slate-50 hover:text-heading"
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="text-sm text-muted">
+            Active booking total:{" "}
+            <span className="font-bold text-heading">
+              {formatCurrency(counts.confirmedSpend)}
+            </span>
+          </div>
         </div>
       )}
 
       <div className="mt-6">
         {isLoading ? (
-          <LoadingSpinner message="Loading your bookings..." />
+          <div
+            aria-label="Loading your bookings"
+            className="grid grid-cols-1 gap-6 md:grid-cols-2"
+          >
+            <BookingSkeleton />
+            <BookingSkeleton />
+          </div>
         ) : error ? (
           <div className="space-y-4">
             <ErrorMessage message={error} />
@@ -121,12 +159,10 @@ export default function MyBookingsPage() {
             </Button>
           </div>
         ) : bookings.length === 0 ? (
-          <div className="space-y-4">
-            <EmptyState
-              title="No bookings yet"
-              description="Once you reserve tickets for an upcoming event, your booking details will appear here."
-            />
-          </div>
+          <EmptyState
+            title="No bookings yet"
+            description="Once you reserve tickets for an upcoming event, your booking details will appear here."
+          />
         ) : filteredBookings.length === 0 ? (
           <EmptyState
             title={`No ${activeTab.toLowerCase()} bookings`}

@@ -25,11 +25,11 @@ export default function StatCard({
   tone = "primary",
 }: StatCardProps) {
   return (
-    <div className="rounded-2xl border border-border bg-white p-5 shadow-xs">
+    <div className="animate-slide-up rounded-2xl border border-border/90 bg-white p-5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
           <p className="text-sm font-medium text-muted">{title}</p>
-          <p className="mt-2 truncate text-2xl font-bold tracking-tight text-heading sm:text-3xl">
+          <p className="mt-2 truncate text-2xl font-extrabold tracking-tight text-heading sm:text-3xl">
             {value}
           </p>
           {subtitle && (

@@ -35,18 +35,31 @@ export default function DashboardPage() {
         ? events.reduce((acc, ev) => acc + ev.ticketPrice, 0) / totalEvents
         : 0;
 
-    return { totalEvents, totalSeats, soldOutCount, avgPrice };
+    const categoryMap = new Map<string, number>();
+    for (const ev of events) {
+      categoryMap.set(ev.category, (categoryMap.get(ev.category) ?? 0) + 1);
+    }
+
+    const categories = Array.from(categoryMap.entries())
+      .map(([name, count]) => ({
+        name,
+        count,
+        percent: totalEvents > 0 ? Math.round((count / totalEvents) * 100) : 0,
+      }))
+      .sort((a, b) => b.count - a.count);
+
+    return { totalEvents, totalSeats, soldOutCount, avgPrice, categories };
   }, [events]);
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <div className="animate-slide-up flex flex-col justify-between gap-4 rounded-3xl border border-border/80 bg-gradient-to-br from-white via-white to-primary-light/40 p-6 shadow-xs sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-heading">
+          <h1 className="text-3xl font-extrabold tracking-tight text-heading">
             Dashboard
           </h1>
           <p className="mt-1.5 text-sm text-muted">
-            Overview of upcoming events, seat inventory, and pricing metrics.
+            Live overview of upcoming events, seat inventory, and pricing.
           </p>
         </div>
 
@@ -61,7 +74,7 @@ export default function DashboardPage() {
 
           <Link
             to="/admin/events/new"
-            className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-primary-dark"
+            className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-primary-dark"
           >
             <PlusCircle size={16} aria-hidden="true" />
             Create Event
@@ -112,92 +125,131 @@ export default function DashboardPage() {
             />
           </div>
 
-          <section className="rounded-2xl border border-border bg-white p-6 shadow-xs">
-            <div className="flex items-center justify-between gap-4">
-              <div>
-                <h2 className="text-lg font-bold text-heading">
-                  Upcoming Schedule
-                </h2>
-                <p className="mt-0.5 text-xs text-muted">
-                  Next upcoming events ordered by event date
-                </p>
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+            <section className="rounded-2xl border border-border/90 bg-white p-6 shadow-xs lg:col-span-2">
+              <div className="flex items-center justify-between gap-4">
+                <div>
+                  <h2 className="text-lg font-bold text-heading">
+                    Upcoming Schedule
+                  </h2>
+                  <p className="mt-0.5 text-xs text-muted">
+                    Next upcoming events ordered by event date
+                  </p>
+                </div>
+
+                <Link
+                  to="/admin/events"
+                  className="text-sm font-semibold text-primary hover:text-primary-dark"
+                >
+                  View all →
+                </Link>
               </div>
 
-              <Link
-                to="/admin/events"
-                className="text-sm font-semibold text-primary hover:text-primary-dark"
-              >
-                View all →
-              </Link>
-            </div>
+              {events.length === 0 ? (
+                <div className="mt-6">
+                  <EmptyState
+                    title="No upcoming events"
+                    description="Create your first event to start accepting ticket bookings."
+                  />
+                </div>
+              ) : (
+                <div className="mt-5 divide-y divide-border">
+                  {events.slice(0, 5).map((ev) => {
+                    const isSoldOut = ev.seatsAvailable === 0;
+                    const isLow = !isSoldOut && ev.seatsAvailable <= 10;
 
-            {events.length === 0 ? (
-              <div className="mt-6">
-                <EmptyState
-                  title="No upcoming events"
-                  description="Create your first event to start accepting ticket bookings."
-                />
-              </div>
-            ) : (
-              <div className="mt-5 divide-y divide-border">
-                {events.slice(0, 5).map((ev) => {
-                  const isSoldOut = ev.seatsAvailable === 0;
-                  const isLow = !isSoldOut && ev.seatsAvailable <= 10;
-
-                  return (
-                    <div
-                      key={ev.id}
-                      className="flex flex-col justify-between gap-3 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-center"
-                    >
-                      <div className="min-w-0">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-semibold text-heading">
-                            {ev.name}
-                          </span>
-                          <span className="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-[11px] text-muted">
-                            {ev.eventCode}
-                          </span>
+                    return (
+                      <div
+                        key={ev.id}
+                        className="flex flex-col justify-between gap-3 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-center"
+                      >
+                        <div className="min-w-0">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="font-semibold text-heading">
+                              {ev.name}
+                            </span>
+                            <span className="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-[11px] text-muted">
+                              {ev.eventCode}
+                            </span>
+                          </div>
+                          <p className="mt-1 text-xs text-muted">
+                            {formatDateTime(ev.eventDate)} · {ev.venue}
+                          </p>
                         </div>
-                        <p className="mt-1 text-xs text-muted">
-                          {formatDateTime(ev.eventDate)} · {ev.venue}
-                        </p>
+
+                        <div className="flex flex-wrap items-center gap-3">
+                          <span className="text-sm font-semibold text-heading">
+                            {ev.ticketPrice === 0
+                              ? "Free"
+                              : formatCurrency(ev.ticketPrice)}
+                          </span>
+
+                          <span
+                            className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold ${
+                              isSoldOut
+                                ? "bg-red-50 text-danger"
+                                : isLow
+                                  ? "bg-amber-50 text-warning"
+                                  : "bg-emerald-50 text-success"
+                            }`}
+                          >
+                            <Ticket size={12} aria-hidden="true" />
+                            {isSoldOut
+                              ? "Sold Out"
+                              : `${ev.seatsAvailable} seats`}
+                          </span>
+
+                          <Link
+                            to={`/admin/events/${ev.id}/edit`}
+                            className="rounded-lg border border-border px-3 py-1.5 text-xs font-semibold text-heading transition-colors hover:bg-slate-50"
+                          >
+                            Edit
+                          </Link>
+                        </div>
                       </div>
+                    );
+                  })}
+                </div>
+              )}
+            </section>
 
-                      <div className="flex flex-wrap items-center gap-3">
-                        <span className="text-sm font-semibold text-heading">
-                          {ev.ticketPrice === 0
-                            ? "Free"
-                            : formatCurrency(ev.ticketPrice)}
+            {/* Category Breakdown */}
+            <section className="rounded-2xl border border-border/90 bg-white p-6 shadow-xs">
+              <h2 className="text-lg font-bold text-heading">
+                Category Mix
+              </h2>
+              <p className="mt-0.5 text-xs text-muted">
+                Distribution of upcoming events
+              </p>
+
+              {stats.categories.length === 0 ? (
+                <p className="mt-6 text-sm text-muted">
+                  No category data available yet.
+                </p>
+              ) : (
+                <div className="mt-5 space-y-4">
+                  {stats.categories.map((cat) => (
+                    <div key={cat.name} className="space-y-1.5">
+                      <div className="flex items-center justify-between text-xs">
+                        <span className="font-semibold text-heading">
+                          {cat.name}
                         </span>
-
-                        <span
-                          className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold ${
-                            isSoldOut
-                              ? "bg-red-50 text-danger"
-                              : isLow
-                                ? "bg-amber-50 text-warning"
-                                : "bg-emerald-50 text-success"
-                          }`}
-                        >
-                          <Ticket size={12} aria-hidden="true" />
-                          {isSoldOut
-                            ? "Sold Out"
-                            : `${ev.seatsAvailable} seats`}
+                        <span className="text-muted">
+                          {cat.count} ({cat.percent}%)
                         </span>
-
-                        <Link
-                          to={`/admin/events/${ev.id}/edit`}
-                          className="rounded-lg border border-border px-3 py-1.5 text-xs font-semibold text-heading transition-colors hover:bg-slate-50"
-                        >
-                          Edit
-                        </Link>
+                      </div>
+                      <div className="h-2 overflow-hidden rounded-full bg-slate-100">
+                        <div
+                          className="h-full rounded-full bg-gradient-to-r from-primary to-violet-500 transition-all duration-500"
+                          style={{ width: `${cat.percent}%` }}
+                        />
                       </div>
                     </div>
-                  );
-                })}
-              </div>
-            )}
-          </section>
+                  ))}
+                </div>
+              )}
+            </section>
+          </div>
         </>
       )}
     </div>

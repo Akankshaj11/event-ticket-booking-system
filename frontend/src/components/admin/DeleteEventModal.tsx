@@ -39,7 +39,7 @@ export default function DeleteEventModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs animate-fade-in"
       onClick={() => {
         if (!isSubmitting) onClose();
       }}
@@ -48,7 +48,7 @@ export default function DeleteEventModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="delete-event-title"
-        className="w-full max-w-md rounded-2xl border border-border bg-white p-6 shadow-xl"
+        className="w-full max-w-md rounded-2xl border border-border bg-white p-6 shadow-2xl animate-scale-in"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4">
