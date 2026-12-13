@@ -27,6 +27,14 @@ import {
   searchEventSchema,
 } from "../validators/event.validator";
 
+import {
+  bookTickets,
+} from "../controllers/booking.controller";
+
+import {
+  bookTicketsSchema,
+} from "../validators/booking.validator";
+
 const router = Router();
 
 // Create event - Admin only
@@ -68,6 +76,14 @@ router.get(
   authenticate,
   validateQuery(searchEventSchema),
   searchEvents
+);
+
+// Book event tickets
+router.post(
+  "/:id/book",
+  authenticate,
+  validate(bookTicketsSchema),
+  bookTickets
 );
 
 export default router;

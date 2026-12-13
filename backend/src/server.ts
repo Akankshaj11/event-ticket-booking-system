@@ -8,6 +8,7 @@ import {
 
 import User from "./models/User";
 import Event from "./models/Event";
+import Booking from "./models/Booking";
 
 const startServer = async (): Promise<void> => {
   try {
