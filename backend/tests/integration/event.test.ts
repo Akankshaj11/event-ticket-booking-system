@@ -11,6 +11,7 @@ import {
 } from "../helpers/database";
 
 import { hashPassword } from "../../src/utils/password";
+import Booking from "../../src/models/Booking";
 
 import {
   describe,
@@ -51,6 +52,9 @@ describe("POST /api/events", () => {
   await Event.init();
 
   console.log("STEP 4: Event indexes initialized");
+  await Booking.init();
+
+  console.log("STEP 5: Booking indexes initialized");
 
 }, 60000);
 
