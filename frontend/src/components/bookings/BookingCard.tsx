@@ -28,7 +28,7 @@ export default function BookingCard({
       <div
         className={`h-1.5 w-full ${
           booking.status === "CONFIRMED"
-            ? "bg-gradient-to-r from-primary via-violet-500 to-accent"
+            ? "bg-linear-to-r from-primary via-violet-500 to-accent"
             : "bg-slate-200 dark:bg-[#2a224a]"
         }`}
       />

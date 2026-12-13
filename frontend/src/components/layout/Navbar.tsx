@@ -40,7 +40,7 @@ export default function Navbar() {
           className="group flex items-center gap-2.5"
           onClick={() => setIsMenuOpen(false)}
         >
-          <div className="rounded-xl bg-gradient-to-br from-primary to-accent p-2 text-white shadow-sm shadow-violet-600/20 transition-transform duration-200 group-hover:scale-105 group-hover:-rotate-3">
+          <div className="rounded-xl bg-linear-to-br from-primary to-accent p-2 text-white shadow-sm shadow-violet-600/20 transition-transform duration-200 group-hover:scale-105 group-hover:-rotate-3">
             <Ticket size={21} aria-hidden="true" />
           </div>
           <span className="text-xl font-extrabold tracking-tight text-heading">
@@ -75,7 +75,7 @@ export default function Navbar() {
           {isAuthenticated && user ? (
             <>
               <div className="flex items-center gap-2.5 rounded-xl border border-border bg-white px-3 py-1.5 shadow-2xs dark:bg-[#1b1533]">
-                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-primary to-accent text-xs font-bold text-white">
+                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-linear-to-br from-primary to-accent text-xs font-bold text-white">
                   {user.name.charAt(0).toUpperCase()}
                 </div>
                 <div className="text-left leading-tight">
@@ -110,7 +110,7 @@ export default function Navbar() {
 
               <Link
                 to="/register"
-                className="rounded-xl bg-gradient-to-r from-primary to-violet-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-violet-600/20 transition-all hover:-translate-y-0.5 hover:from-primary-dark hover:to-violet-700 hover:shadow-md"
+                className="rounded-xl bg-linear-to-r from-primary to-violet-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-violet-600/20 transition-all hover:-translate-y-0.5 hover:from-primary-dark hover:to-violet-700 hover:shadow-md"
               >
                 Get Started
               </Link>
@@ -137,7 +137,7 @@ export default function Navbar() {
         <nav className="animate-slide-down space-y-2 border-t border-border bg-white px-6 py-5 md:hidden dark:bg-[#130f24]">
           {isAuthenticated && user && (
             <div className="mb-3 flex items-center gap-3 rounded-xl border border-border bg-primary-light/30 p-3">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-primary to-accent text-sm font-bold text-white">
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-linear-to-br from-primary to-accent text-sm font-bold text-white">
                 <UserIcon size={18} aria-hidden="true" />
               </div>
               <div className="min-w-0">
@@ -201,7 +201,7 @@ export default function Navbar() {
                 <Link
                   to="/register"
                   onClick={() => setIsMenuOpen(false)}
-                  className="block rounded-xl bg-gradient-to-r from-primary to-violet-600 px-4 py-2.5 text-center text-sm font-semibold text-white"
+                  className="block rounded-xl bg-linear-to-r from-primary to-violet-600 px-4 py-2.5 text-center text-sm font-semibold text-white"
                 >
                   Get Started
                 </Link>
