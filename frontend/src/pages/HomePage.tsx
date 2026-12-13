@@ -74,7 +74,7 @@ function GuestLandingView() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-28 left-1/3 h-[28rem] w-[44rem] -translate-x-1/2 rounded-full bg-violet-500/14 blur-3xl"
+        className="pointer-events-none absolute -top-28 left-1/3 h-112 w-176 -translate-x-1/2 rounded-full bg-violet-500/14 blur-3xl"
       />
       <div
         aria-hidden="true"
@@ -91,7 +91,7 @@ function GuestLandingView() {
 
             <h1 className="text-4xl font-extrabold tracking-tight text-heading sm:text-5xl lg:text-6xl">
               Your next experience
-              <span className="bg-gradient-to-r from-primary via-violet-600 to-accent bg-clip-text text-transparent">
+              <span className="bg-linear-to-r from-primary via-violet-600 to-accent bg-clip-text text-transparent">
                 {" "}
                 starts here.
               </span>
@@ -106,7 +106,7 @@ function GuestLandingView() {
             <div className="mt-8 flex flex-wrap justify-center gap-4 lg:justify-start">
               <Link
                 to="/register"
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-primary to-accent px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-violet-600/20 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-violet-600/30 active:scale-[0.98]"
+                className="inline-flex items-center gap-2 rounded-xl bg-linear-to-r from-primary to-accent px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-violet-600/20 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-violet-600/30 active:scale-[0.98]"
               >
                 Get Started
                 <ArrowRight size={17} aria-hidden="true" />
@@ -126,7 +126,7 @@ function GuestLandingView() {
             className="animate-slide-up lg:col-span-5"
             style={{ animationDelay: "90ms" }}
           >
-            <div className="animate-float-slow relative rounded-3xl bg-gradient-to-br from-spotlight via-[#1f163b] to-[#2e1437] p-6 text-white shadow-2xl shadow-violet-950/30 ring-1 ring-white/10">
+            <div className="animate-float-slow relative rounded-3xl bg-linear-to-br from-spotlight via-[#1f163b] to-[#2e1437] p-6 text-white shadow-2xl shadow-violet-950/30 ring-1 ring-white/10">
               {/* Ticket Edge Notches */}
               <span
                 aria-hidden="true"
@@ -181,7 +181,7 @@ function GuestLandingView() {
                 </span>
                 <Link
                   to="/register"
-                  className="rounded-xl bg-gradient-to-r from-primary to-accent px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition-transform hover:scale-105"
+                  className="rounded-xl bg-linear-to-r from-primary to-accent px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition-transform hover:scale-105"
                 >
                   Reserve Now →
                 </Link>
@@ -283,7 +283,7 @@ function BookTicketsModal({ event, onClose, onSuccess }: BookingModalProps) {
         className="w-full max-w-md overflow-hidden rounded-2xl border border-border bg-white shadow-2xl animate-scale-in dark:bg-[#17122b]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="bg-gradient-to-r from-spotlight via-[#231747] to-[#3a1345] p-6 text-white">
+        <div className="bg-linear-to-r from-spotlight via-[#231747] to-[#3a1345] p-6 text-white">
           <div className="flex items-start justify-between gap-4">
             <div>
               <span className="inline-block rounded-lg bg-white/15 px-2.5 py-1 text-xs font-semibold text-violet-100">
@@ -671,7 +671,7 @@ export default function HomePage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
       {/* Spotlight Stage Header Banner */}
-      <div className="animate-slide-up relative overflow-hidden rounded-3xl bg-gradient-to-br from-spotlight via-[#231546] to-[#3a1242] p-6 text-white shadow-xl shadow-violet-950/15 sm:p-8">
+      <div className="animate-slide-up relative overflow-hidden rounded-3xl bg-linear-to-br from-spotlight via-[#231546] to-[#3a1242] p-6 text-white shadow-xl shadow-violet-950/15 sm:p-8">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-20 right-10 h-56 w-56 rounded-full bg-rose-500/20 blur-3xl"
@@ -706,7 +706,7 @@ export default function HomePage() {
 
             <Link
               to="/my-bookings"
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-primary to-accent px-4 py-2.5 text-sm font-semibold text-white shadow-md transition-all hover:-translate-y-0.5 hover:shadow-lg active:scale-[0.98]"
+              className="inline-flex items-center gap-2 rounded-xl bg-linear-to-r from-primary to-accent px-4 py-2.5 text-sm font-semibold text-white shadow-md transition-all hover:-translate-y-0.5 hover:shadow-lg active:scale-[0.98]"
             >
               <Ticket size={16} aria-hidden="true" />
               My Bookings
@@ -780,7 +780,7 @@ export default function HomePage() {
                 <SlidersHorizontal size={16} aria-hidden="true" />
                 <span>Filters</span>
                 {activeFilterCount > 0 && (
-                  <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-gradient-to-r from-primary to-accent px-1.5 text-[11px] font-bold text-white">
+                  <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-linear-to-r from-primary to-accent px-1.5 text-[11px] font-bold text-white">
                     {activeFilterCount}
                   </span>
                 )}
@@ -971,7 +971,7 @@ export default function HomePage() {
                 }
                 className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all active:scale-95 ${
                   selectedCategory === cat
-                    ? "bg-gradient-to-r from-primary to-accent text-white shadow-xs"
+                    ? "bg-linear-to-r from-primary to-accent text-white shadow-xs"
                     : "border border-border bg-white text-muted hover:border-primary/40 hover:text-primary dark:bg-[#17122b] dark:hover:text-violet-300"
                 }`}
               >
@@ -1120,7 +1120,7 @@ export default function HomePage() {
                     className={`h-1.5 w-full ${
                       isSoldOut
                         ? "bg-slate-200 dark:bg-[#2a224a]"
-                        : "bg-gradient-to-r from-primary via-violet-500 to-accent"
+                        : "bg-linear-to-r from-primary via-violet-500 to-accent"
                     }`}
                   />
 

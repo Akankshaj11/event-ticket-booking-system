@@ -50,7 +50,7 @@ export default function AdminLayout() {
         <div>
           <div className="flex items-center justify-between md:mb-8">
             <Link to="/admin" className="group flex items-center gap-3">
-              <div className="rounded-xl bg-gradient-to-br from-primary to-accent p-2 text-white shadow-sm shadow-violet-600/20 transition-transform duration-200 group-hover:scale-105">
+              <div className="rounded-xl bg-linear-to-br from-primary to-accent p-2 text-white shadow-sm shadow-violet-600/20 transition-transform duration-200 group-hover:scale-105">
                 <Ticket size={22} aria-hidden="true" />
               </div>
               <div>
@@ -97,7 +97,7 @@ export default function AdminLayout() {
                     transition-all duration-200
                     ${
                       isActive
-                        ? "bg-gradient-to-r from-primary to-violet-600 text-white shadow-sm shadow-violet-600/20"
+                        ? "bg-linear-to-r from-primary to-violet-600 text-white shadow-sm shadow-violet-600/20"
                         : "text-muted hover:bg-primary-light/50 hover:text-heading"
                     }
                   `}
@@ -121,7 +121,7 @@ export default function AdminLayout() {
 
           {user && (
             <div className="flex items-center gap-2.5 rounded-xl bg-primary-light/40 px-3 py-2.5">
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-primary to-accent text-xs font-bold text-white">
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-linear-to-br from-primary to-accent text-xs font-bold text-white">
                 {user.name.charAt(0).toUpperCase()}
               </div>
               <div className="min-w-0">

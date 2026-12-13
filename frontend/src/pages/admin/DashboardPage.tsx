@@ -53,7 +53,7 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-8">
-      <div className="animate-slide-up relative overflow-hidden rounded-3xl bg-gradient-to-br from-spotlight via-[#231546] to-[#3a1242] p-6 text-white shadow-xl shadow-violet-950/15 sm:flex sm:items-center sm:justify-between">
+      <div className="animate-slide-up relative overflow-hidden rounded-3xl bg-linear-to-br from-spotlight via-[#231546] to-[#3a1242] p-6 text-white shadow-xl shadow-violet-950/15 sm:flex sm:items-center sm:justify-between">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-16 right-10 h-48 w-48 rounded-full bg-rose-500/20 blur-3xl"
@@ -79,7 +79,7 @@ export default function DashboardPage() {
 
           <Link
             to="/admin/events/new"
-            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-primary to-accent px-4 py-2.5 text-sm font-semibold text-white shadow-md transition-all hover:-translate-y-0.5 hover:shadow-lg active:scale-[0.98]"
+            className="inline-flex items-center gap-2 rounded-xl bg-linear-to-r from-primary to-accent px-4 py-2.5 text-sm font-semibold text-white shadow-md transition-all hover:-translate-y-0.5 hover:shadow-lg active:scale-[0.98]"
           >
             <PlusCircle size={16} aria-hidden="true" />
             Create Event
@@ -244,7 +244,7 @@ export default function DashboardPage() {
                       </div>
                       <div className="h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-[#231c42]">
                         <div
-                          className="h-full rounded-full bg-gradient-to-r from-primary to-accent transition-all duration-500"
+                          className="h-full rounded-full bg-linear-to-r from-primary to-accent transition-all duration-500"
                           style={{ width: `${cat.percent}%` }}
                         />
                       </div>
