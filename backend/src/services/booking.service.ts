@@ -239,3 +239,185 @@ export const getMyBookings = async (
     };
   });
 };
+
+
+
+
+
+export const cancelBooking = async (
+  userId: string,
+  bookingId: string
+) => {
+  // Step 1: Validate booking ID
+  if (!mongoose.isObjectIdOrHexString(bookingId)) {
+    throw new AppError(
+      400,
+      "Invalid booking ID"
+    );
+  }
+
+  // Step 2: Validate authenticated user ID
+  if (!mongoose.isObjectIdOrHexString(userId)) {
+    throw new AppError(
+      401,
+      "Invalid authenticated user"
+    );
+  }
+
+  // Step 3: Start MongoDB session
+  const session = await mongoose.startSession();
+
+  try {
+    // Step 4: Start transaction
+    const result = await session.withTransaction(
+      async () => {
+        const now = new Date();
+
+        // Step 5: Retrieve booking
+        const booking = await Booking
+          .findById(bookingId)
+          .session(session);
+
+        if (!booking) {
+          throw new AppError(
+            404,
+            "Booking not found"
+          );
+        }
+
+        // Step 6: Verify booking ownership
+        if (booking.userId.toString() !== userId) {
+          throw new AppError(
+            403,
+            "You can only cancel your own bookings"
+          );
+        }
+
+        // Step 7: Verify booking status
+        if (booking.status !== "CONFIRMED") {
+          throw new AppError(
+            409,
+            "Booking has already been cancelled"
+          );
+        }
+
+        // Step 8: Retrieve associated event
+        const event = await Event
+          .findById(booking.eventId)
+          .session(session);
+
+        if (!event) {
+          throw new AppError(
+            409,
+            "Associated event no longer exists"
+          );
+        }
+
+        // Step 9: Verify event has not started
+        if (event.eventDate <= now) {
+          throw new AppError(
+            409,
+            "Cannot cancel a booking after the event has started"
+          );
+        }
+
+        // Prevent unsafe seat count
+        if (
+          !Number.isSafeInteger(
+            event.seatsAvailable + booking.tickets
+          )
+        ) {
+          throw new AppError(
+            409,
+            "Seat restoration would exceed the supported limit"
+          );
+        }
+
+        // Step 10: Atomically update booking status
+        const cancelledBooking =
+          await Booking.findOneAndUpdate(
+            {
+              _id: bookingId,
+              userId,
+              status: "CONFIRMED",
+            },
+            {
+              $set: {
+                status: "CANCELLED",
+                cancelledAt: now,
+              },
+            },
+            {
+              returnDocument: "after",
+              session,
+              runValidators: true,
+            }
+          );
+
+        if (!cancelledBooking) {
+          throw new AppError(
+            409,
+            "Booking is no longer eligible for cancellation"
+          );
+        }
+
+        // Step 11: Restore available seats
+        const updatedEvent =
+          await Event.findOneAndUpdate(
+            {
+              _id: booking.eventId,
+
+              eventDate: {
+                $gt: new Date(),
+              },
+
+              seatsAvailable: {
+                $lte:
+                  Number.MAX_SAFE_INTEGER -
+                  booking.tickets,
+              },
+            },
+            {
+              $inc: {
+                seatsAvailable: booking.tickets,
+              },
+            },
+            {
+              returnDocument: "after",
+              session,
+              runValidators: true,
+            }
+          );
+
+        if (!updatedEvent) {
+          throw new AppError(
+            409,
+            "Unable to restore seats for this event"
+          );
+        }
+
+        // Step 12: Return cancellation response
+        return {
+          ...formatBooking(cancelledBooking),
+
+          remainingSeats:
+            updatedEvent.seatsAvailable,
+
+          canCancel: false,
+        };
+      }
+    );
+
+    if (!result) {
+      throw new Error(
+        "Booking cancellation transaction failed"
+      );
+    }
+
+    return result;
+
+  } finally {
+    // Step 13: Close MongoDB session
+    await session.endSession();
+  }
+};

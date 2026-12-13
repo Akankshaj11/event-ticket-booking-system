@@ -7,6 +7,7 @@ import type {
 import {
   bookTickets as bookTicketsService,
   getMyBookings as getMyBookingsService,
+  cancelBooking as cancelBookingService,
 } from "../services/booking.service";
 
 import { AppError } from "../utils/AppError";
@@ -82,6 +83,53 @@ export const getMyBookings = async (
       success: true,
       message: "Bookings retrieved successfully",
       data: bookings,
+    });
+
+  } catch (error) {
+    next(error);
+  }
+};
+
+
+
+
+export const cancelBooking = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    // Verify authenticated user
+    if (!req.user) {
+      throw new AppError(
+        401,
+        "Authentication required"
+      );
+    }
+
+    const userId = req.user.id;
+
+    // Retrieve booking ID
+    const bookingId = req.params.id;
+
+    if (typeof bookingId !== "string") {
+      throw new AppError(
+        400,
+        "Invalid booking ID"
+      );
+    }
+
+    // Execute cancellation service
+    const booking = await cancelBookingService(
+      userId,
+      bookingId
+    );
+
+    // Return successful response
+    res.status(200).json({
+      success: true,
+      message: "Booking cancelled successfully",
+      data: booking,
     });
 
   } catch (error) {
