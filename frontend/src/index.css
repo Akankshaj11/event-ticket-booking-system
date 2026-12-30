@@ -39,6 +39,10 @@
 
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  --scrollbar-thumb: rgb(109 40 217 / 0.28);
+  --scrollbar-thumb-hover: rgb(109 40 217 / 0.5);
+  --scrollbar-track: transparent;
 }
 
 html.dark {
@@ -50,8 +54,41 @@ html.dark {
   --color-border: #2c244d;
   --color-primary-light: #2b1d54;
   --color-accent-light: #3f182c;
+  --scrollbar-thumb: rgb(139 92 246 / 0.35);
+  --scrollbar-thumb-hover: rgb(167 139 250 / 0.6);
+  --scrollbar-track: transparent;
   color: #f8fafc;
   background-color: #0d0a19;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  transition: background-color 0.2s ease;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb-hover);
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
 }
 
 html {
@@ -148,6 +185,25 @@ button:disabled {
   }
 }
 
+@keyframes carouselProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes adSheen {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  45%,
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
 .animate-fade-in {
   animation: fadeIn 0.25s ease-out both;
 }
@@ -174,6 +230,15 @@ button:disabled {
   animation: shimmer 1.5s infinite linear;
 }
 
+.animate-carousel-progress {
+  transform-origin: left center;
+  animation: carouselProgress 4.8s linear both;
+}
+
+.animate-ad-sheen {
+  animation: adSheen 6s ease-in-out infinite;
+}
+
 .bg-grid-pattern {
   background-image: radial-gradient(circle at 1px 1px, rgb(109 40 217 / 0.14) 1px, transparent 0);
   background-size: 24px 24px;
@@ -189,7 +254,9 @@ button:disabled {
   .animate-slide-down,
   .animate-scale-in,
   .animate-float-slow,
-  .animate-shimmer {
+  .animate-shimmer,
+  .animate-carousel-progress,
+  .animate-ad-sheen {
     animation: none !important;
   }
 }

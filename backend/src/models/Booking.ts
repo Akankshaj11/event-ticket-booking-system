@@ -9,6 +9,8 @@ export interface IBooking {
   eventId: mongoose.Types.ObjectId;
   tickets: number;
   totalPrice: number;
+  promoCode?: string;
+  discountAmount?: number;
   bookedAt: Date;
   status: BookingStatus;
   cancelledAt?: Date;
@@ -51,6 +53,26 @@ const bookingSchema = new Schema<IBooking>(
       validate: {
         validator: Number.isSafeInteger,
         message: "Total price must be stored in integer paise",
+      },
+    },
+
+    promoCode: {
+      type: String,
+      trim: true,
+      uppercase: true,
+      immutable: true,
+      default: undefined,
+    },
+
+    discountAmount: {
+      type: Number,
+      min: 0,
+      immutable: true,
+      default: undefined,
+      validate: {
+        validator: (value: number | undefined) =>
+          value === undefined || Number.isSafeInteger(value),
+        message: "Discount amount must be stored in integer paise",
       },
     },
 

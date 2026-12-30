@@ -10,6 +10,7 @@ import type {
   UpdateEventInput,
   EventFilters,
   DeletedEvent,
+  DiscoverEventsResponse,
 } from "../types/event.types";
 
 export const getUpcomingEvents =
@@ -79,6 +80,21 @@ export const addSeats = async (
   >(`/events/${eventId}/add-seats`, {
     seats,
   });
+
+  return response.data.data;
+};
+
+export const discoverEvents = async (
+  query: string,
+  limit?: number
+): Promise<DiscoverEventsResponse> => {
+  const response = await api.post<ApiResponse<DiscoverEventsResponse>>(
+    "/events/discover",
+    {
+      query,
+      ...(limit !== undefined ? { limit } : {}),
+    }
+  );
 
   return response.data.data;
 };

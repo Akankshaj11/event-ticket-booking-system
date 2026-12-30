@@ -13,13 +13,46 @@ import {
 import { AppError } from "../utils/AppError";
 import { generateToken } from "../utils/jwt";
 
+const getAllowedAdminEmails = (): Set<string> => {
+  const allowedEmails = new Set<string>();
+
+  const singleAdminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+  if (singleAdminEmail) {
+    allowedEmails.add(singleAdminEmail);
+  }
+
+  const adminEmailsList = process.env.ADMIN_EMAILS;
+  if (adminEmailsList) {
+    for (const entry of adminEmailsList.split(",")) {
+      const normalized = entry.trim().toLowerCase();
+      if (normalized) {
+        allowedEmails.add(normalized);
+      }
+    }
+  }
+
+  return allowedEmails;
+};
+
 // Registration
 export const registerUser = async (
   input: RegisterInput
 ) => {
-  const { name, email, password } = input;
+  const { name, email, password, role = "USER" } = input;
+  const normalizedEmail = email.trim().toLowerCase();
 
-  const existingUser = await User.findOne({ email });
+  if (role === "ADMIN") {
+    const allowedAdminEmails = getAllowedAdminEmails();
+
+    if (!allowedAdminEmails.has(normalizedEmail)) {
+      throw new AppError(
+        403,
+        "This email is not authorized to register as an administrator"
+      );
+    }
+  }
+
+  const existingUser = await User.findOne({ email: normalizedEmail });
 
   if (existingUser) {
     throw new AppError(409, "Email already registered");
@@ -29,9 +62,9 @@ export const registerUser = async (
 
   const user = await User.create({
     name,
-    email,
+    email: normalizedEmail,
     passwordHash,
-    role: "USER",
+    role,
   });
 
   return {

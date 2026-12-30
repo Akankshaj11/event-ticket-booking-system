@@ -4,11 +4,21 @@ export interface IEvent {
   eventCode: string;
   name: string;
   venue: string;
+  venueLat?: number;
+  venueLng?: number;
+  venueMapUrl?: string;
   category: string;
+  description?: string;
   eventDate: Date;
   ticketPrice: number;
   seatsAvailable: number;
+  soldOutAt?: Date;
+  discountPercent?: number;
+  promoCode?: string;
+  promoDiscount?: number;
   bookingVersion?: number;
+  embedding?: number[];
+  embeddingUpdatedAt?: Date;
   createdAt?: Date;
   updatedAt?: Date;
 }
@@ -38,11 +48,39 @@ const eventSchema = new Schema<IEvent>(
       maxlength: 200,
     },
 
+    venueLat: {
+      type: Number,
+      min: -90,
+      max: 90,
+      default: undefined,
+    },
+
+    venueLng: {
+      type: Number,
+      min: -180,
+      max: 180,
+      default: undefined,
+    },
+
+    venueMapUrl: {
+      type: String,
+      trim: true,
+      maxlength: 500,
+      default: undefined,
+    },
+
     category: {
       type: String,
       required: true,
       trim: true,
       maxlength: 100,
+    },
+
+    description: {
+      type: String,
+      trim: true,
+      maxlength: 2000,
+      default: undefined,
     },
 
     eventDate: {
@@ -73,6 +111,49 @@ const eventSchema = new Schema<IEvent>(
   default: 0,
   select: false,
 },
+    },
+
+    soldOutAt: {
+      type: Date,
+      default: undefined,
+    },
+
+    discountPercent: {
+      type: Number,
+      min: 0,
+      max: 100,
+      default: undefined,
+    },
+
+    promoCode: {
+      type: String,
+      trim: true,
+      uppercase: true,
+      maxlength: 30,
+      default: undefined,
+    },
+
+    promoDiscount: {
+      type: Number,
+      min: 0,
+      default: undefined,
+      validate: {
+        validator: (value: number | undefined) =>
+          value === undefined || Number.isSafeInteger(value),
+        message: "Promo discount must be stored as integer paise",
+      },
+    },
+
+    embedding: {
+      type: [Number],
+      default: undefined,
+      select: false,
+    },
+
+    embeddingUpdatedAt: {
+      type: Date,
+      default: undefined,
+      select: false,
     },
   },
   {

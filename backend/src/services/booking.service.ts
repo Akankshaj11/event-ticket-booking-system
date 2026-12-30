@@ -6,6 +6,7 @@ import Booking from "../models/Booking";
 import { AppError } from "../utils/AppError";
 import { formatBooking } from "../utils/booking.mapper";
 import { formatEvent } from "../utils/event.mapper";
+import { applyPromoCode } from "../utils/promo";
 
 import type {
   BookTicketsInput,
@@ -16,7 +17,7 @@ export const bookTickets = async (
   eventId: string,
   input: BookTicketsInput
 ) => {
-  const { tickets } = input;
+  const { tickets, promoCode } = input;
 
   // Step 1: Validate event ID
   if (!mongoose.isObjectIdOrHexString(eventId)) {
@@ -80,6 +81,13 @@ export const bookTickets = async (
         );
 
         // Step 7: Determine why reservation failed
+        if (event && event.seatsAvailable === 0) {
+          await Event.updateOne(
+            { _id: eventId, seatsAvailable: 0 },
+            { $set: { soldOutAt: now } },
+            { session }
+          );
+        }
         if (!event) {
           const existingEvent = await Event
             .findById(eventId)
@@ -106,15 +114,70 @@ export const bookTickets = async (
         }
 
         // Step 8: Calculate total price in paise
-        const totalPrice =
-          event.ticketPrice * tickets;
+        const subtotalPrice = event.ticketPrice * tickets;
+        const eventDiscountPaise =
+          event.discountPercent && event.discountPercent > 0
+            ? Math.floor(
+                (subtotalPrice * Math.round(event.discountPercent * 100)) /
+                  10000
+              )
+            : 0;
+        const subtotalAfterEventDiscount = Math.max(
+          0,
+          subtotalPrice - eventDiscountPaise
+        );
+        let appliedPromoCode: string | undefined;
+        let promoDiscountPaise = 0;
 
-        if (!Number.isSafeInteger(totalPrice)) {
+
+        if (!Number.isSafeInteger(subtotalPrice)) {
           throw new AppError(
             400,
             "Total booking price is too large"
           );
         }
+
+        if (promoCode) {
+          if (subtotalAfterEventDiscount === 0) {
+            throw new AppError(
+              400,
+              "Promo codes cannot be applied to free events"
+            );
+          }
+
+          if (
+            event.promoCode &&
+            promoCode === event.promoCode.trim().toUpperCase() &&
+            event.promoDiscount !== undefined &&
+            event.promoDiscount > 0
+          ) {
+            appliedPromoCode = event.promoCode;
+            promoDiscountPaise = Math.min(
+              event.promoDiscount,
+              subtotalAfterEventDiscount
+            );
+          } else {
+            const promoResult = applyPromoCode(
+              subtotalAfterEventDiscount,
+              promoCode
+            );
+
+            if (!promoResult) {
+              throw new AppError(
+                400,
+                "Invalid promo code"
+              );
+            }
+
+            appliedPromoCode = promoResult.code;
+            promoDiscountPaise = promoResult.discountPaise;
+          }
+        }
+
+        const totalDiscountPaise = eventDiscountPaise + promoDiscountPaise;
+        const discountAmount: number | undefined =
+          totalDiscountPaise > 0 ? totalDiscountPaise : undefined;
+        const totalPrice = subtotalAfterEventDiscount - promoDiscountPaise;
 
         // Step 9: Create booking in same transaction
         const bookings = await Booking.create(
@@ -124,6 +187,8 @@ export const bookTickets = async (
               eventId,
               tickets,
               totalPrice,
+              promoCode: appliedPromoCode,
+              discountAmount,
               bookedAt: now,
               status: "CONFIRMED",
             },
@@ -380,6 +445,9 @@ export const cancelBooking = async (
             {
               $inc: {
                 seatsAvailable: booking.tickets,
+              },
+              $unset: {
+                soldOutAt: "",
               },
             },
             {

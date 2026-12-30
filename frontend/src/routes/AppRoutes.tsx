@@ -12,6 +12,7 @@ import HomePage from "../pages/HomePage";
 import LoginPage from "../pages/LoginPage";
 import RegisterPage from "../pages/RegisterPage";
 import MyBookingsPage from "../pages/MyBookingsPage";
+import SavedEventsPage from "../pages/SavedEventsPage";
 import UnauthorizedPage from "../pages/UnauthorizedPage";
 import NotFoundPage from "../pages/NotFoundPage";
 
@@ -29,6 +30,7 @@ export default function AppRoutes() {
 
         <Route element={<ProtectedRoute />}>
           <Route path="my-bookings" element={<MyBookingsPage />} />
+          <Route path="saved-events" element={<SavedEventsPage />} />
         </Route>
       </Route>
 

@@ -34,6 +34,7 @@ const renderRegisterPage = (authValue: AuthContextType) =>
         <Routes>
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/" element={<div>Dashboard Destination</div>} />
+          <Route path="/admin" element={<div>Admin Destination</div>} />
           <Route path="/login" element={<div>Login Destination</div>} />
         </Routes>
       </MemoryRouter>
@@ -53,6 +54,7 @@ describe("RegisterPage", () => {
     ).toBeInTheDocument();
     expect(screen.getByLabelText("Full name")).toBeInTheDocument();
     expect(screen.getByLabelText("Email address")).toBeInTheDocument();
+    expect(screen.getByLabelText("Role")).toHaveValue("USER");
     expect(screen.getByLabelText("Password")).toBeInTheDocument();
     expect(screen.getByLabelText("Confirm password")).toBeInTheDocument();
     expect(
@@ -109,11 +111,51 @@ describe("RegisterPage", () => {
         name: "Rohan Sharma",
         email: "rohan@example.com",
         password: "strongpass123",
+        role: "USER",
       });
     });
 
     expect(screen.getByText("Dashboard Destination")).toBeInTheDocument();
     expect(screen.queryByText("Login Destination")).not.toBeInTheDocument();
+  });
+
+  it("allows selecting ADMIN role and navigates to /admin on success", async () => {
+    const user = userEvent.setup();
+    const registerMock = vi.fn().mockResolvedValue({
+      id: "a1",
+      name: "Admin User",
+      email: "admin@example.com",
+      role: "ADMIN",
+    });
+
+    renderRegisterPage(createAuthValue({ register: registerMock }));
+
+    await user.type(screen.getByLabelText("Full name"), "Admin User");
+    await user.type(
+      screen.getByLabelText("Email address"),
+      "admin@example.com"
+    );
+    await user.selectOptions(screen.getByLabelText("Role"), "ADMIN");
+    expect(
+      screen.getByText(
+        "Only authorized administrator emails can register as Admin."
+      )
+    ).toBeInTheDocument();
+
+    await user.type(screen.getByLabelText("Password"), "strongpass123");
+    await user.type(screen.getByLabelText("Confirm password"), "strongpass123");
+    await user.click(screen.getByRole("button", { name: "Create Account" }));
+
+    await waitFor(() => {
+      expect(registerMock).toHaveBeenCalledWith({
+        name: "Admin User",
+        email: "admin@example.com",
+        password: "strongpass123",
+        role: "ADMIN",
+      });
+    });
+
+    expect(screen.getByText("Admin Destination")).toBeInTheDocument();
   });
 
   it("displays API error when registration fails", async () => {

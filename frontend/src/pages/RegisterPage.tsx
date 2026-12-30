@@ -7,6 +7,7 @@ import Button from "../components/common/Button";
 import ErrorMessage from "../components/common/ErrorMessage";
 import Input from "../components/common/Input";
 import { useAuth } from "../hooks/useAuth";
+import type { UserRole } from "../types/auth.types";
 import { getErrorMessage } from "../utils/getErrorMessage";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -24,6 +25,7 @@ export default function RegisterPage() {
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [role, setRole] = useState<UserRole>("USER");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -85,6 +87,7 @@ export default function RegisterPage() {
         name: name.trim(),
         email: email.trim(),
         password,
+        role,
       });
 
       toast.success(`Welcome to Evently, ${signedInUser.name}!`);
@@ -147,6 +150,30 @@ export default function RegisterPage() {
             clearFieldError("email");
           }}
         />
+
+        <div className="w-full space-y-2">
+          <label
+            htmlFor="role"
+            className="block text-sm font-medium text-heading"
+          >
+            Role
+          </label>
+          <select
+            id="role"
+            name="role"
+            value={role}
+            onChange={(e) => setRole(e.target.value as UserRole)}
+            className="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm text-heading outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/10 dark:bg-[#1f1838] dark:text-slate-100"
+          >
+            <option value="USER">User</option>
+            <option value="ADMIN">Admin</option>
+          </select>
+          {role === "ADMIN" && (
+            <p className="text-xs text-muted">
+              Only authorized administrator emails can register as Admin.
+            </p>
+          )}
+        </div>
 
         <div className="relative">
           <Input

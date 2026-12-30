@@ -24,6 +24,13 @@ export const formatBooking = (
       booking.totalPrice
     ),
 
+    promoCode: booking.promoCode,
+
+    discountAmount:
+      booking.discountAmount !== undefined
+        ? paiseToRupees(booking.discountAmount)
+        : undefined,
+
     bookedAt: booking.bookedAt,
 
     status: booking.status,

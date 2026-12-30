@@ -8,6 +8,7 @@ import { env } from "./config/env";
 import authRoutes from "./routes/auth.routes";
 import eventRoutes from "./routes/event.routes";
 import bookingRoutes from "./routes/booking.routes";
+import recommendationRoutes from "./routes/recommendation.routes";
 
 import {
   errorHandler,
@@ -121,6 +122,8 @@ app.use("/api/auth", authRoutes);
 app.use("/api/events", eventRoutes);
 
 app.use("/api/bookings", bookingRoutes);
+
+app.use("/api/recommendations", recommendationRoutes);
 
 // ==========================================
 // GLOBAL ERROR HANDLING

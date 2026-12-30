@@ -72,6 +72,36 @@ const envSchema = z.object({
     .string()
     .url()
     .default("http://localhost:5173"),
+
+  GEMINI_API_KEY: z
+    .string()
+    .trim()
+    .min(1)
+    .optional(),
+
+  GEMINI_MODEL: z
+    .string()
+    .trim()
+    .min(1)
+    .default("gemini-3.5-flash-lite"),
+
+  GEMINI_EMBEDDING_MODEL: z
+    .string()
+    .trim()
+    .min(1)
+    .default("gemini-embedding-001"),
+
+  GEMINI_EMBEDDING_DIMENSIONS: z.coerce
+    .number()
+    .int()
+    .positive()
+    .default(768),
+
+  VECTOR_SEARCH_INDEX_NAME: z
+    .string()
+    .trim()
+    .min(1)
+    .default("event_embedding_index"),
 });
 
 const result = envSchema.safeParse(process.env);

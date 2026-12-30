@@ -143,4 +143,74 @@ describe("MyBookingsPage", () => {
       screen.queryByRole("button", { name: "Cancel Booking" })
     ).not.toBeInTheDocument();
   });
+
+  it("opens booking details modal when clicking a booking card", async () => {
+    const user = userEvent.setup();
+    vi.mocked(bookingService.getMyBookings).mockResolvedValue([
+      {
+        ...mockBookings[0],
+        promoCode: "SAVE100",
+        discountAmount: 100,
+        event: {
+          ...mockBookings[0].event!,
+          description: "Full-day conference on cloud-native architecture.",
+          venueMapUrl: "https://maps.google.com/?q=18.5204,73.8567",
+        },
+      },
+    ]);
+
+    renderPage();
+
+    await waitFor(() => {
+      expect(screen.getByText("Cloud Native Day")).toBeInTheDocument();
+    });
+
+    await user.click(screen.getByRole("button", { name: "Cloud Native Day" }));
+
+    const dialog = screen.getByRole("dialog");
+    expect(dialog).toHaveTextContent("Booking Information");
+    expect(dialog).toHaveTextContent("bkg-1");
+    expect(dialog).toHaveTextContent("SAVE100");
+    expect(dialog).toHaveTextContent("−₹100.00");
+    expect(dialog).toHaveTextContent(
+      "Full-day conference on cloud-native architecture."
+    );
+    expect(dialog).toContainElement(
+      screen.getByRole("link", { name: /View on Map/i })
+    );
+
+    await user.click(screen.getByRole("button", { name: "Close" }));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+
+  it("filters bookings by search query and allows clearing the search", async () => {
+    const user = userEvent.setup();
+    vi.mocked(bookingService.getMyBookings).mockResolvedValue(mockBookings);
+
+    render(
+      <MemoryRouter>
+        <MyBookingsPage />
+      </MemoryRouter>
+    );
+
+    await waitFor(() => {
+      expect(screen.getByText("Cloud Native Day")).toBeInTheDocument();
+    });
+    expect(screen.getByText("Modern Art Showcase")).toBeInTheDocument();
+
+    const searchInput = screen.getByLabelText("Search bookings");
+    await user.type(searchInput, "Pune");
+    expect(screen.getByText("Cloud Native Day")).toBeInTheDocument();
+    expect(screen.queryByText("Modern Art Showcase")).not.toBeInTheDocument();
+
+    await user.clear(searchInput);
+    await user.type(searchInput, "NOMATCHXYZ");
+    expect(
+      screen.getByText("No bookings match your search")
+    ).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Clear Search" }));
+    expect(screen.getByText("Cloud Native Day")).toBeInTheDocument();
+    expect(screen.getByText("Modern Art Showcase")).toBeInTheDocument();
+  });
 });

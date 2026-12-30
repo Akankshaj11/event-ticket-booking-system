@@ -10,6 +10,8 @@ export interface Booking {
   eventId: string;
   tickets: number;
   totalPrice: number;
+  promoCode?: string;
+  discountAmount?: number;
   bookedAt: string;
   status: BookingStatus;
   cancelledAt?: string;
@@ -24,6 +26,7 @@ export interface BookingWithEvent extends Booking {
 
 export interface BookTicketsInput {
   tickets: number;
+  promoCode?: string;
 }
 
 export interface BookTicketsResponse extends Booking {

@@ -20,6 +20,8 @@ export const registerSchema = z.object({
       (password) => Buffer.byteLength(password, "utf8") <= 72,
       "Password must not exceed 72 bytes"
     ),
+
+  role: z.enum(["USER", "ADMIN"]).optional().default("USER"),
 });
 
 export type RegisterInput = z.infer<typeof registerSchema>;

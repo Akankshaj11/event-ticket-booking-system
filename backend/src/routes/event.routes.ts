@@ -6,6 +6,7 @@ import {
   updateEvent,
   deleteEvent,
   searchEvents,
+  discoverEvents,
   addSeats,
 } from "../controllers/event.controller";
 
@@ -26,6 +27,7 @@ import {
   createEventSchema,
   updateEventSchema,
   searchEventSchema,
+  discoverEventsSchema,
   addSeatsSchema,
 } from "../validators/event.validator";
 
@@ -78,6 +80,14 @@ router.get(
   authenticate,
   validateQuery(searchEventSchema),
   searchEvents
+);
+
+// AI natural-language event discovery
+router.post(
+  "/discover",
+  authenticate,
+  validate(discoverEventsSchema),
+  discoverEvents
 );
 
 // Book event tickets

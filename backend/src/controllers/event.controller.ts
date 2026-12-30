@@ -13,6 +13,14 @@ import {
   addSeats as addSeatsService,
 } from "../services/event.service";
 
+import {
+  discoverEvents as discoverEventsService,
+} from "../services/discovery.service";
+
+import {
+  recordSearchHistory,
+} from "../services/recommendation.service";
+
 import { AppError } from "../utils/AppError";
 
 import type {
@@ -139,6 +147,21 @@ export const searchEvents = async (
       filters
     );
 
+    if (req.user) {
+      const summaryQuery = [filters.name, filters.venue, filters.category]
+        .filter(Boolean)
+        .join(" ");
+      if (summaryQuery || filters.maxPrice !== undefined) {
+        void recordSearchHistory({
+          userId: req.user.id,
+          query: summaryQuery || `price <= ${filters.maxPrice}`,
+          category: filters.category,
+          venue: filters.venue,
+          maxPrice: filters.maxPrice,
+        });
+      }
+    }
+
     res.status(200).json({
       success: true,
       message: "Events retrieved successfully",
@@ -183,6 +206,25 @@ export const addSeats = async (
       success: true,
       message: "Seats added successfully",
       data: event,
+    });
+
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const discoverEvents = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    const result = await discoverEventsService(req.body, req.user?.id);
+
+    res.status(200).json({
+      success: true,
+      message: "AI event discovery completed successfully",
+      data: result,
     });
 
   } catch (error) {

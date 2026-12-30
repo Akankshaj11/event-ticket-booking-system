@@ -8,11 +8,13 @@ import { formatDateTime, hasEventStarted } from "../../utils/formatDate";
 
 interface BookingCardProps {
   booking: BookingWithEvent;
+  onSelect?: (booking: BookingWithEvent) => void;
   onRequestCancel?: (booking: BookingWithEvent) => void;
 }
 
 export default function BookingCard({
   booking,
+  onSelect,
   onRequestCancel,
 }: BookingCardProps) {
   const { event } = booking;
@@ -24,7 +26,12 @@ export default function BookingCard({
     !eventStarted;
 
   return (
-    <article className="animate-slide-up relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border/90 bg-white shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-primary/35 hover:shadow-xl hover:shadow-violet-900/10 dark:bg-[#17122b] dark:hover:shadow-none">
+    <article
+      onClick={onSelect ? () => onSelect(booking) : undefined}
+      className={`animate-slide-up relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border/90 bg-white shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-primary/35 hover:shadow-xl hover:shadow-violet-900/10 dark:bg-[#17122b] dark:hover:shadow-none ${
+        onSelect ? "cursor-pointer" : ""
+      }`}
+    >
       <div
         className={`h-1.5 w-full ${
           booking.status === "CONFIRMED"
@@ -53,7 +60,22 @@ export default function BookingCard({
           </div>
 
           <h2 className="mt-3.5 text-lg font-bold tracking-tight text-heading">
-            {event ? event.name : "Event details unavailable"}
+            {onSelect ? (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onSelect(booking);
+                }}
+                className="text-left focus:outline-none focus-visible:underline"
+              >
+                {event ? event.name : "Event details unavailable"}
+              </button>
+            ) : event ? (
+              event.name
+            ) : (
+              "Event details unavailable"
+            )}
           </h2>
 
           {event ? (
@@ -127,7 +149,10 @@ export default function BookingCard({
           {canCancel && onRequestCancel ? (
             <Button
               variant="secondary"
-              onClick={() => onRequestCancel(booking)}
+              onClick={(e) => {
+                e.stopPropagation();
+                onRequestCancel(booking);
+              }}
               className="border-rose-200 px-4 py-2 text-xs text-danger hover:bg-rose-50"
             >
               Cancel Booking

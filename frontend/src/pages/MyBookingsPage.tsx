@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { RefreshCw, Ticket } from "lucide-react";
+import { RefreshCw, Search, Ticket, X } from "lucide-react";
 import toast from "react-hot-toast";
 
 import BookingCard from "../components/bookings/BookingCard";
+import BookingDetailsModal from "../components/bookings/BookingDetailsModal";
 import CancelBookingModal from "../components/bookings/CancelBookingModal";
 import Button from "../components/common/Button";
 import EmptyState from "../components/common/EmptyState";
@@ -43,6 +44,9 @@ export default function MyBookingsPage() {
   } = useBookings();
 
   const [activeTab, setActiveTab] = useState<FilterTab>("ALL");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedBooking, setSelectedBooking] =
+    useState<BookingWithEvent | null>(null);
   const [bookingToCancel, setBookingToCancel] =
     useState<BookingWithEvent | null>(null);
   const [cancelError, setCancelError] = useState<string | null>(null);
@@ -68,9 +72,31 @@ export default function MyBookingsPage() {
   }, [bookings]);
 
   const filteredBookings = useMemo(() => {
-    if (activeTab === "ALL") return bookings;
-    return bookings.filter((b) => b.status === activeTab);
-  }, [bookings, activeTab]);
+    const query = searchQuery.trim().toLowerCase();
+
+    return bookings.filter((booking) => {
+      if (activeTab !== "ALL" && booking.status !== activeTab) {
+        return false;
+      }
+
+      if (!query) return true;
+
+      const haystack = [
+        booking.id,
+        booking.status,
+        booking.promoCode,
+        booking.event?.name,
+        booking.event?.venue,
+        booking.event?.category,
+        booking.event?.eventCode,
+      ]
+        .filter((value): value is string => Boolean(value))
+        .join(" ")
+        .toLowerCase();
+
+      return haystack.includes(query);
+    });
+  }, [bookings, activeTab, searchQuery]);
 
   const handleConfirmCancel = async () => {
     if (!bookingToCancel) return;
@@ -86,7 +112,7 @@ export default function MyBookingsPage() {
   };
 
   return (
-    <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+    <section className="mx-auto max-w-[1440px] px-6 py-6 sm:px-10 sm:py-8 lg:px-16">
       <div className="animate-slide-up relative overflow-hidden rounded-3xl bg-linear-to-br from-spotlight via-[#231546] to-[#3a1242] p-6 text-white shadow-xl shadow-violet-950/15 sm:flex sm:items-center sm:justify-between sm:p-8">
         <div
           aria-hidden="true"
@@ -111,37 +137,65 @@ export default function MyBookingsPage() {
         </Link>
       </div>
 
-      {/* Summary & Filter Tabs */}
+      {/* Search, Summary & Filter Tabs */}
       {!isLoading && !error && bookings.length > 0 && (
-        <div className="mt-6 flex flex-col justify-between gap-4 border-b border-border pb-4 sm:flex-row sm:items-center">
-          <div className="flex flex-wrap items-center gap-2">
-            {(
-              [
-                { key: "ALL", label: `All (${counts.all})` },
-                { key: "CONFIRMED", label: `Confirmed (${counts.confirmed})` },
-                { key: "CANCELLED", label: `Cancelled (${counts.cancelled})` },
-              ] as const
-            ).map((tab) => (
+        <div className="mt-6 space-y-4 border-b border-border pb-4">
+          <div className="relative">
+            <Search
+              size={18}
+              className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted"
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              aria-label="Search bookings"
+              placeholder="Search bookings by event name, venue, category, code, promo, or booking ID..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full rounded-2xl border border-border bg-white py-3 pr-11 pl-11 text-sm text-heading shadow-2xs outline-none transition-all placeholder:text-slate-400 focus:border-primary focus:ring-3 focus:ring-primary/15 dark:bg-[#17122b] dark:placeholder:text-slate-500"
+            />
+            {searchQuery && (
               <button
-                key={tab.key}
                 type="button"
-                onClick={() => setActiveTab(tab.key)}
-                className={`rounded-xl px-4 py-2 text-sm font-semibold transition-all active:scale-95 ${
-                  activeTab === tab.key
-                    ? "bg-linear-to-r from-primary to-accent text-white shadow-sm"
-                    : "bg-white text-muted ring-1 ring-border hover:bg-primary-light/40 hover:text-heading dark:bg-[#17122b]"
-                }`}
+                aria-label="Clear search"
+                onClick={() => setSearchQuery("")}
+                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-muted transition-colors hover:bg-primary-light/50 hover:text-primary"
               >
-                {tab.label}
+                <X size={16} aria-hidden="true" />
               </button>
-            ))}
+            )}
           </div>
 
-          <div className="text-sm text-muted">
-            Active booking total:{" "}
-            <span className="font-bold text-heading">
-              {formatCurrency(counts.confirmedSpend)}
-            </span>
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+            <div className="flex flex-wrap items-center gap-2">
+              {(
+                [
+                  { key: "ALL", label: `All (${counts.all})` },
+                  { key: "CONFIRMED", label: `Confirmed (${counts.confirmed})` },
+                  { key: "CANCELLED", label: `Cancelled (${counts.cancelled})` },
+                ] as const
+              ).map((tab) => (
+                <button
+                  key={tab.key}
+                  type="button"
+                  onClick={() => setActiveTab(tab.key)}
+                  className={`rounded-xl px-4 py-2 text-sm font-semibold transition-all active:scale-95 ${
+                    activeTab === tab.key
+                      ? "bg-linear-to-r from-primary to-accent text-white shadow-sm"
+                      : "bg-white text-muted ring-1 ring-border hover:bg-primary-light/40 hover:text-heading dark:bg-[#17122b]"
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="text-sm text-muted">
+              Active booking total:{" "}
+              <span className="font-bold text-heading">
+                {formatCurrency(counts.confirmedSpend)}
+              </span>
+            </div>
           </div>
         </div>
       )}
@@ -169,16 +223,34 @@ export default function MyBookingsPage() {
             description="Once you reserve tickets for an upcoming event, your booking details will appear here."
           />
         ) : filteredBookings.length === 0 ? (
-          <EmptyState
-            title={`No ${activeTab.toLowerCase()} bookings`}
-            description="Switch tabs to view your other bookings."
-          />
+          <div className="space-y-4">
+            <EmptyState
+              title={
+                searchQuery.trim()
+                  ? "No bookings match your search"
+                  : `No ${activeTab.toLowerCase()} bookings`
+              }
+              description={
+                searchQuery.trim()
+                  ? "Try clearing your search or checking a different status tab."
+                  : "Switch tabs to view your other bookings."
+              }
+            />
+            {searchQuery.trim() && (
+              <div className="flex justify-center">
+                <Button variant="secondary" onClick={() => setSearchQuery("")}>
+                  Clear Search
+                </Button>
+              </div>
+            )}
+          </div>
         ) : (
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {filteredBookings.map((booking) => (
               <BookingCard
                 key={booking.id}
                 booking={booking}
+                onSelect={(selected) => setSelectedBooking(selected)}
                 onRequestCancel={(selected) => {
                   setCancelError(null);
                   setBookingToCancel(selected);
@@ -188,6 +260,17 @@ export default function MyBookingsPage() {
           </div>
         )}
       </div>
+
+      <BookingDetailsModal
+        key={selectedBooking?.id ?? "closed"}
+        booking={selectedBooking}
+        onClose={() => setSelectedBooking(null)}
+        onRequestCancel={(selected) => {
+          setSelectedBooking(null);
+          setCancelError(null);
+          setBookingToCancel(selected);
+        }}
+      />
 
       <CancelBookingModal
         booking={bookingToCancel}

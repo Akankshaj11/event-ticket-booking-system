@@ -12,14 +12,16 @@ import type {
 
 export const bookTickets = async (
   eventId: string,
-  tickets: number
+  tickets: number,
+  promoCode?: string
 ): Promise<BookTicketsResponse> => {
+  const payload = promoCode
+    ? { tickets, promoCode }
+    : { tickets };
 
   const response = await api.post<
     ApiResponse<BookTicketsResponse>
-  >(`/events/${eventId}/book`, {
-    tickets,
-  });
+  >(`/events/${eventId}/book`, payload);
 
   return response.data.data;
 };

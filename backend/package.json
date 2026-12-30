@@ -11,12 +11,14 @@
     "test": "cross-env NODE_ENV=test jest --runInBand",
     "test:watch": "cross-env NODE_ENV=test jest --watch --runInBand",
     "test:coverage": "cross-env NODE_ENV=test jest --coverage --runInBand",
-    "seed:admin": "cross-env NODE_ENV=development tsx src/scripts/seedAdmin.ts"
+    "seed:admin": "cross-env NODE_ENV=development tsx src/scripts/seedAdmin.ts",
+    "embed:events": "cross-env NODE_ENV=development tsx src/scripts/generateEventEmbeddings.ts"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@google/genai": "^3.12.0",
     "bcrypt": "^6.0.0",
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",

@@ -8,6 +8,14 @@ export const bookTicketsSchema = z.object({
       Number.MAX_SAFE_INTEGER,
       "Ticket quantity is too large"
     ),
+
+  promoCode: z
+    .string()
+    .trim()
+    .min(1, "Promo code cannot be empty")
+    .max(30, "Promo code is too long")
+    .transform((code) => code.toUpperCase())
+    .optional(),
 })
 .strict();
 

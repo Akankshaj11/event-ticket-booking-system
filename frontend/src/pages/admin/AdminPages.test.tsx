@@ -26,6 +26,28 @@ vi.mock("react-hot-toast", () => ({
   },
 }));
 
+vi.mock("../../components/admin/VenueMapPicker", () => ({
+  default: ({
+    onChange,
+    onSelectAddress,
+  }: {
+    onChange: (coords: { lat: number; lng: number } | null) => void;
+    onSelectAddress?: (address: string) => void;
+  }) => (
+    <div data-testid="mock-map-picker">
+      <button
+        type="button"
+        onClick={() => {
+          onChange({ lat: 19.0679, lng: 72.8685 });
+          onSelectAddress?.("Jio World Garden, Mumbai");
+        }}
+      >
+        Pick Mock Pin
+      </button>
+    </div>
+  ),
+}));
+
 const futureIso = "2027-06-15T14:30:00.000Z";
 
 const mockEvents: Event[] = [
@@ -229,5 +251,144 @@ describe("Admin pages", () => {
     const updatePayload = vi.mocked(eventService.updateEvent).mock.calls[0][1];
     expect(updatePayload).not.toHaveProperty("seatsAvailable");
     expect(screen.getByText("Manage Events Destination")).toBeInTheDocument();
+  });
+
+  it("shows discount and promo code fields when checkboxes are checked on CreateEventPage", async () => {
+    const user = userEvent.setup();
+    vi.mocked(eventService.createEvent).mockResolvedValue({
+      ...mockEvents[0],
+      discountPercent: 15,
+      promoCode: "SAVE200",
+      promoDiscount: 200,
+    });
+
+    render(
+      <MemoryRouter initialEntries={["/admin/events/new"]}>
+        <Routes>
+          <Route path="/admin/events/new" element={<CreateEventPage />} />
+          <Route
+            path="/admin/events"
+            element={<div>Manage Events Destination</div>}
+          />
+        </Routes>
+      </MemoryRouter>
+    );
+
+    expect(
+      screen.queryByLabelText("Discount percentage (%)")
+    ).not.toBeInTheDocument();
+    expect(screen.queryByLabelText("Promo code")).not.toBeInTheDocument();
+    expect(
+      screen.queryByLabelText("Promo discount (₹)")
+    ).not.toBeInTheDocument();
+
+    await user.type(screen.getByLabelText("Event code"), "offer-2027");
+    await user.type(screen.getByLabelText("Event name"), "Offer Summit");
+    await user.type(
+      screen.getByLabelText(/Description/i),
+      "Full-day summit with hands-on workshops."
+    );
+    await user.type(screen.getByLabelText("Venue"), "Pune Arena");
+    await user.type(screen.getByLabelText("Category"), "Technology");
+    await user.type(
+      screen.getByLabelText("Event date & time"),
+      "2027-06-15T14:30"
+    );
+    await user.clear(screen.getByLabelText("Ticket price (₹)"));
+    await user.type(screen.getByLabelText("Ticket price (₹)"), "2000");
+
+    await user.click(screen.getByLabelText("Add discount"));
+    await user.type(screen.getByLabelText("Discount percentage (%)"), "15");
+
+    await user.click(screen.getByLabelText("Add promo code"));
+    await user.type(screen.getByLabelText("Promo code"), "save200");
+    await user.type(screen.getByLabelText("Promo discount (₹)"), "200");
+
+    await user.click(screen.getByRole("button", { name: "Create Event" }));
+
+    await waitFor(() => {
+      expect(eventService.createEvent).toHaveBeenCalledWith(
+        expect.objectContaining({
+          eventCode: "OFFER-2027",
+          description: "Full-day summit with hands-on workshops.",
+          discountPercent: 15,
+          promoCode: "SAVE200",
+          promoDiscount: 200,
+        })
+      );
+    });
+  });
+
+  it("allows adding a map location and map link on CreateEventPage", async () => {
+    const user = userEvent.setup();
+    vi.mocked(eventService.createEvent).mockResolvedValue({
+      ...mockEvents[0],
+      venue: "Jio World Garden, Mumbai",
+      venueLat: 19.0679,
+      venueLng: 72.8685,
+      venueMapUrl: "https://maps.google.com/?q=19.0679,72.8685",
+    });
+
+    render(
+      <MemoryRouter initialEntries={["/admin/events/new"]}>
+        <Routes>
+          <Route path="/admin/events/new" element={<CreateEventPage />} />
+          <Route
+            path="/admin/events"
+            element={<div>Manage Events Destination</div>}
+          />
+        </Routes>
+      </MemoryRouter>
+    );
+
+    await user.type(screen.getByLabelText("Event code"), "map-2027");
+    await user.type(screen.getByLabelText("Event name"), "Mapped Concert");
+    await user.type(screen.getByLabelText("Category"), "Music");
+    await user.type(
+      screen.getByLabelText("Event date & time"),
+      "2027-06-15T14:30"
+    );
+
+    await user.click(screen.getByLabelText("Add map location"));
+    expect(screen.getByTestId("mock-map-picker")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Pick Mock Pin" }));
+    expect(screen.getByLabelText("Venue")).toHaveValue(
+      "Jio World Garden, Mumbai"
+    );
+
+    await user.type(
+      screen.getByLabelText(/Map link/i),
+      "https://maps.google.com/?q=19.0679,72.8685"
+    );
+
+    await user.click(screen.getByRole("button", { name: "Create Event" }));
+
+    await waitFor(() => {
+      expect(eventService.createEvent).toHaveBeenCalledWith(
+        expect.objectContaining({
+          venue: "Jio World Garden, Mumbai",
+          venueLat: 19.0679,
+          venueLng: 72.8685,
+          venueMapUrl: "https://maps.google.com/?q=19.0679,72.8685",
+        })
+      );
+    });
+  });
+
+  it("disables discount and promo code options for free events on CreateEventPage", () => {
+    render(
+      <MemoryRouter initialEntries={["/admin/events/new"]}>
+        <Routes>
+          <Route path="/admin/events/new" element={<CreateEventPage />} />
+        </Routes>
+      </MemoryRouter>
+    );
+
+    expect(screen.getByLabelText("Ticket price (₹)")).toHaveValue(0);
+    expect(screen.getByLabelText("Add discount")).toBeDisabled();
+    expect(screen.getByLabelText("Add promo code")).toBeDisabled();
+    expect(
+      screen.getByText("Not available for free events")
+    ).toBeInTheDocument();
   });
 });
